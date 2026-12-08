@@ -61,18 +61,17 @@ import; (iv) Exact antiderivative and half-integer Langevin lock: we establish t
 closed-form antiderivative Ha,β (x) of (β 2 − a2 )/(x(a + S)) and verify the non-integer order
 ν = 12 (ρ1/2 (x) = coth x − 1/x) both analytically and via exact rational Pythagorean witnesses;
 (v) Unified Feynman–Hellmann bounds and Casimir scaling: for 2D U (1) and SU (2) Wilson
-lattice gauge theories and 1D O(N ) classical spin chains (N ≥ 2, including half-integer O(3)
-Heisenberg), every character-sector mass gap mr,r′ (β) satisfies explicit two-sided decay-rate
-bounds with universal weak-coupling Casimir limit β 2 (−m′r,r′ (β)) → κ2 (C2 (r′ ) − C2 (r)). All
-32 algebraic, Riccati-trichotomy, finite-partial-sum, quantitative-bound, telescoping, Feynman–
-Hellmann, and Pythagorean-witness theorems are machine-checked in standalone zero-Mathlib
-Lean 4.36.0 (-DwarningAsError=true, 0 sorry, 0 native_decide, axioms strictly within
-[propext, Classical.choice, Quot.sound]), corroborated by an AST-audited zero-float
+lattice gauge theories and 1D O(N ) classical spin chains (N ≥ 2, including half-integer
+O(3) Heisenberg), every character-sector mass gap mr,r′ (β) satisfies explicit two-sided decayrate bounds with universal weak-coupling Casimir limit β 2 (−m′r,r′ (β)) → κ2 (C2 (r′ ) − C2 (r)).
+All 33 algebraic, Riccati-trichotomy, finite-partial-sum, quantitative-bound, iterated-pinch,
+telescoping, Feynman–Hellmann, and Pythagorean-witness theorems are machine-checked in
+standalone zero-Mathlib Lean 4.36.0 (-DwarningAsError=true, 0 sorry, 0 native_decide,
+axioms strictly within [propext, Classical.choice, Quot.sound]), corroborated by an
 
 1
 
-exact rational Python/SymPy suite (6 suites, 90 rational-interval grid points, 36 exact Haar
-moments, 8/8 pytest -W error).
+AST-audited zero-float exact rational Python/SymPy suite (6 suites, 90 rational-interval grid
+points, 36 exact Haar moments, 8/8 pytest -W error).
 
 1
 
@@ -126,40 +125,49 @@ bounds overshoots by 1/(2x). Along every unit-spaced grid ν0 + N (ν0 ≥ 0)—
 the domain of integer orders (U (1), SU (2)) and half-integer orders (O(3) Heisenberg, oddN O(N ) spin chains)—our recurrence–Riccati method operates without Bessel zeros, integral
 representations of Iν , or Sturm comparison theory, and delivers sharp, two-sided, quantitative
 bounds.
-Remark 1.2 (Relationship to Version 1 and companion AIRR.SCIENCE records). Version 1 of
-ARR-2026-5PXDYNR2ER89HTQG established only the qualitative right-hand inequality ρν − ρν+1 <
-1/x by importing both the classical Amos upper bound ρν < Uν and Baricz’s Turán inequality
-ρν > ρν+1 [2], verified 3 Mathlib-dependent algebraic lemmas in Lean 4, used floating-point
-mpmath checks, and stated only the qualitative sign m′r,r′ (β) < 0 for 2D U (1) and SU (2).
+Remark 1.2 (Attribution to prior Amos–Segura bounds, Version 1, and companion AIRR.SCIENCE
+records). The individual algebraic bounds Uν , Vν , L∗ν , and Uν∗ in Definition 2.1 belong to the
+classical Amos–Segura literature: L∗ν is Amos’s lower bound [1, eq. (11)] (also analyzed via
+Riccati inequalities by Hornik and Grün [8]), Uν and Vν are the first-order calibrated bounds
+of Amos [1] and Segura [14], and Uν∗ is the sharp second-order upper bound of Segura [14, 15]
+and Ruiz-Antolín–Segura [13]. Version 1 of ARR-2026-5PXDYNR2ER89HTQG established only the
+qualitative right-hand inequality ρν − ρν+1 < 1/x by importing both ρν < Uν and Baricz’s
+Turán inequality ρν > ρν+1 [2], verified 3 Mathlib-dependent algebraic lemmas in Lean 4, used
+floating-point mpmath checks, and stated only the qualitative sign m′r,r′ (β) < 0 for 2D U (1) and
+SU (2).
 Two companion AIRR.SCIENCE records address orthogonal problems: [4] (ARR-2026-17K7KRR
 6NH9ZVAEJ) proves the first-order integer-order strip 2n+1 < ψn (x) < 2n+2 (Vn < ρn < Un , n ∈ N)
 via a dual ψ-barrier directly from the factorial power series; [5] (ARR-2026-3AJ7W5BS3N9VR8KM)
 formalizes the one-sided classical bound ρν < Uν at real order in Lean/Mathlib. The present
-Version 2 upgrade is completely self-contained and delivers distinct, sharper real-order and
-mathematical-physics results:
+Version 2 upgrade is completely self-contained and contributes five distinct, sharper real-order
+and mathematical-physics results:
 1. Exact positive-multiplier factorizations of both ∆step and ∆Tur and their exact equivalence
 with Vν < ρν < Uν (Theorem 2.3).
-2. A
-of the one-parameter
-Riccati barrier family Ba,β (x) = x/(a +
-p complete iff trichotomy
-p
-β 2 + x2 ) at a = ν + 12 , identifying β+ = a(a + 1) and β− = a + 1 as the exact optimal
-global barriers, paired with a zero-tail-estimate termwise power-series initialization on
-0 < x ≤ 1 valid for all real ν ≥ 0, proving the strict five-term chain Vν < L∗ν < ρν < Uν∗ < Uν
-(Theorems 3.1–3.2).
 2
 
-3. A generalized calibration identity producing explicit, asymptotically exact two-sided bounds
-on both Lν+1 − Lν and ρν − ρν+1 —eliminating the external Baricz import—plus an exact
+2. A
+of the one-parameter Riccati barrier family Ba,β (x) = x/(a +
+p complete iff trichotomy
+1
+2
+2
+β +px ) at a = ν + 2 (including the exact unique sign-change locus Scrit ), identifying
+β+ = a(a + 1) (Uν∗ ) and β− = a + 1 (L∗ν ) as the unique optimal global barriers in this
+family, paired with a zero-tail-estimate k-cancellation power-series initialization on 0 < x ≤ 1
+valid for all real ν ≥ 0, proving the strict five-term chain Vν < L∗ν < ρν < Uν∗ < Uν
+(Theorems 3.1–3.2).
+3. A generalized calibration identity producing explicit, asymptotically exact two-sided bounds
+on both Lν+1 − Lν and ρν − ρν+1 —eliminating the external Baricz import—plus a one-step
+recurrence upper pinch proving limx→∞ x2 ∆step (ν, x) = ν + 12 self-containedly and an exact
 closed-form antiderivative Ha,β (x) (Theorem 4.1).
 4. Unified Gegenbauer–Haar transfer-eigenvalue analysis covering 2D U (1) Wilson LGT, 2D
 SU (2) Wilson LGT, and 1D O(N ) classical spin chains (N ≥ 2, with a non-integer ν = 12
 Langevin lock for O(3)), yielding two-sided quantitative decay-rate envelopes and universal
 weak-coupling Casimir scaling (Theorem 5.2).
-5. A standalone zero-Mathlib Lean 4.36.0 formalization (32 audited theorems, 0 sorry, 0
+5. A standalone zero-Mathlib Lean 4.36.0 formalization (33 audited theorems, 0 sorry, 0
 warnings, 0 native_decide) and an AST-audited zero-float exact rational Python/SymPy
-verification suite (6 suites, 90 grid points, 36 exact Haar moments, 8/8 pytest).
+verification suite (6 suites, 10 symbolic identities, 90 grid points, 36 exact Haar moments,
+8/8 pytest).
 Remark 1.3 (Physical scope). Theorem 5.2 concerns exclusively the exactly soluble two-dimensional
 Wilson lattice gauge theories (U (1), SU (2)) and one-dimensional classical O(N ) spin chains,
 where the transfer operator is diagonal in a β-independent character or spherical-harmonic basis.
@@ -188,8 +196,8 @@ Iν−1 (x) − Iν+1 (x) =
 
 where I−1 (x) = I1 (x) for ν = 0. Dividing (3) by Iν (x) > 0 and substituting Iν−1 /Iν = ρν + 2ν/x
 yields the closed form
-I ′ (x)
 ν
+I ′ (x)
 Lν (x) = ν
 = ρν (x) + ,
 (4)
@@ -204,7 +212,10 @@ p
 Ba,β (x) :=
 .
 a + β 2 + x2
-For a = ν + 12 , we single out four canonical members:
+
+3
+
+For a = ν + 21 , we single out four canonical members:
 Uν (x) := Ba,a (x) =
 
 x
@@ -228,6 +239,8 @@ q
 (ν + 12 )(ν + 32 ) + x2
 
 ,
+
+,
 (ν + 23 )2 + x2
 x
 p
@@ -245,17 +258,13 @@ a(a + 1) + x2 and Sν− (x) :=
 
 p
 
-3
-
 q
 
 p
 
 (a + 1)2 + x2 .
 
-,
-
-Lemma 2.2 (Generalized two-parameter calibration). For every a, β, x > 0 and S =
+Lemma 2.2 (Generalized two-parameter calibration). For every a, β, x > 0 and S =
 1
 
 
@@ -282,8 +291,8 @@ x (a + S)
 In particular, at β = a we recover the exact calibration Φ(Uν (x)) = (2ν + 1)/x, and at a 7→ ν + 1,
 β = ν + 1 we obtain Φ(Vν (x)) = 2(ν + 1)/x. Furthermore, for all t, u > 0,
 1
-,
 Φ(t) − Φ(u) = (u − t) 1 +
+,
 tu
 
 
@@ -372,7 +381,9 @@ Substituting ρν+1 = ρ−1
 ∆Tur = 2(ν + 1)/x − Φ(ρν ) = Φ(Vν ) − Φ(ρν ). Applying (6) yields (8), (9), and (10). (Lean 4:
 logderiv_and_step_factorization, unit_step_and_turan_iff_sandwich.)
 
-3
+4
+
+3
 
 Complete Riccati Barrier Trichotomy and Zero-Tail Real-Order
 Initialization
@@ -380,12 +391,13 @@ Initialization
 Differentiating ρν (x) = Iν+1 (x)/Iν (x) via (4) and ρν+1 = ρ−1
 ν − 2(ν + 1)/x yields the classical
 Riccati differential equation [1, 14] (valid for all real ν ≥ 0 and x > 0):
+
+ρ′ν (x) = ρν (x) Lν+1 (x) − Lν (x) = ρν (x)
+
 
 
-ρ′ν (x) = ρν (x) Lν+1 (x) − Lν (x) = ρν (x) Φ(ρν (x)) −
-
-
 2a
+Φ(ρν (x)) −
 x
 
 
@@ -400,10 +412,7 @@ x
 
 where a = ν + 12 . Notice the immediate structural corollary of (11): unit-step order-monotonicity
 Lν+1 (x) > Lν (x) is identical to strict x-monotonicity ρ′ν (x) > 0.
-
-4
-
-Theorem 3.1 (Complete Riccati barrier trichotomy). Let a > 0, β > 0, x > 0, S =
+Theorem 3.1 (Complete Riccati barrier trichotomy). Let a > 0, β > 0, x > 0, S =
 and Ba,β (x) = x/(a + S). Define the Riccati defect
 
 
@@ -432,8 +441,8 @@ S (a + S)2
 and satisfies the following complete classification over (0, ∞):
 (i) Global strict upper barriers: Da,β (x) > 0 for all x > 0 if and only if β 2 ≤ a(a + 1). The
 p
-sharpest member is β+ = a(a + 1) (i.e. Uν∗ ), with exact defect Da,β+ (x) = S +a(a+1)
 > 0.
+sharpest member is β+ = a(a + 1) (i.e. Uν∗ ), with exact defect Da,β+ (x) = S +a(a+1)
 (a+S + )2
 ν
 
@@ -443,8 +452,8 @@ sharpest member is β+ = a(a + 1) (i.e. Uν∗ ), with exact defect Da,β+ (x) =
 −
 
 ν )
-sharpest member is β− = a + 1 (i.e. L∗ν ), with exact defect Da,β− (x) = (a+1)(a+1−S
 < 0.
+sharpest member is β− = a + 1 (i.e. L∗ν ), with exact defect Da,β− (x) = (a+1)(a+1−S
 S − (a+S − )2
 ν
 
@@ -462,10 +471,10 @@ Ba,β
 and
 1−
 
+1
 x2
 S(a + S) − (S 2 − β 2 )
 aS + β 2
-1
 −
 =
 =
@@ -480,10 +489,10 @@ S(a + S)2
 (a + S)2 − 2a(a + S) − (S 2 − β 2 )
 β 2 − a2
 2
-Ba,β − Ba,β
-=
 =
 .
+Ba,β − Ba,β
+=
 x
 (a + S)2
 (a + S)2
@@ -501,7 +510,9 @@ strictly from β(a + 1 − β)(a + β) > 0 at S = β to −∞, crossing zero un
 riccati_defect_sign_change_window, riccati_crossing_contradiction.)
 
 
-To close the Riccati barrier argument globally on (0, ∞) for every real order ν ≥ 0, we need
+5
+
+To close the Riccati barrier argument globally on (0, ∞) for every real order ν ≥ 0, we need
 only show L∗ν (x) < ρν (x) < Uν∗ (x) on some small-argument interval (0, x0 ]. Remarkably, both
 initializations follow term-by-term without any geometric tail estimation, on the ν-uniform interval
 0 < x ≤ 1.
@@ -514,8 +525,6 @@ x
 < ρν (x) <
 
 x2
-2(ν + 2)
-5
 
 x
 .
@@ -523,7 +532,9 @@ x
 
 (13)
 
-(ii) Uniform
+2(ν + 2)
+
+(ii) Uniform
 small-argument initialization: ρν (x) < Uν∗ (x) holds directly for all 0 < x ≤
 q
 √
@@ -531,17 +542,18 @@ q
 (in particular 0 < x ≤ 2).
 (iii) Global sharpened five-term chain: for all real ν ≥ 0 and all x > 0,
 Vν (x) < L∗ν (x) < ρν (x) < Uν∗ (x) < Uν (x).
-ν
 
 (14)
+
+ν
 
 ν
 
 (x/2)
 (x/2)
 x
-Proof. Write Iν (x) = Γ(ν+1)
 A(ν, x) and Iν+1 (x) = 2(ν+1)
+Proof. Write Iν (x) = Γ(ν+1)
 Γ(ν+1) B(ν, x), where
 
 A(ν, x) :=
@@ -560,7 +572,9 @@ X
 
 ν+1
 ck ,
-ν+k+1
+ν
++
+k+1
 k=0
 
 ck :=
@@ -582,8 +596,8 @@ Proof of (i). For every k ≥ 1, ν+k+1
 N ≥ 1 and passing to the limit (preserving strictness via the k = 1 gap) yields B(ν, x) < A(ν, x),
 proving the right-hand side of (13). For the left-hand side, compute the termwise difference and
 x2
-ck−1 : the factor k cancels identically! Setting j = k − 1 ≥ 0
 apply the recurrence ck = 4k(ν+k)
+ck−1 : the factor k cancels identically! Setting j = k − 1 ≥ 0
 gives, for every finite N ≥ 1,
 
 AN − BN =
@@ -605,8 +619,8 @@ X
 N
 −1
 X
-1
 x2
+1
 ν+1
 ·
 cj
@@ -626,10 +640,10 @@ Passing to the limit N → ∞ (with strictness preserved by the j = 1 term, whe
 x2
 A
 x
-ν + 2) gives A/B < 1 + 4(ν+1)(ν+2)
 , hence ρν (x)−1 = 2(ν+1)
 + 2(ν+2)
 , which is the
+ν + 2) gives A/B < 1 + 4(ν+1)(ν+2)
 x
 B <
 x
@@ -641,16 +655,13 @@ a + Sν+ ≤ 2a + 1 = 2(ν + 1), giving ρν (x) < 2(ν+1)
 ≤ Uν∗ (x). Similarly, for 0 < x2 ≤ 2ν + 4 =
 (a + 2)2 − (a + 1)2 , we have Sν− ≤ a + 2, so Sν− + (a + 1) ≤ 2a + 3 = 2(ν + 2) and therefore
 1
-L∗ν (x)
-
-=
-
-2(ν + 1)
 2(ν + 1) Sν− − (a + 1)
 2(ν + 1)
 x
+2(ν + 1)
 x
 1
+=
 +
 =
 + −
@@ -658,6 +669,8 @@ x
 +
 >
 .
+∗
+Lν (x)
 x
 x
 x
@@ -665,7 +678,73 @@ x
 2(ν + 2)
 ρν (x)
 Sν + (a + 1)
+6
 
+(a) Riccati Barrier Trichotomy (a = ν + 12 = 1)
+0.5
+
+100
+
+Normalized increment x Δstep(0, x)
+
+β = a = 1 (classical Amos U1/2)
+
+β = 3/2 ∈ (√ 2 , 2) (sign change at xcrit ≈ 8.87)
+*
+β = a + 1 = 2 (sharp lower barrier L1/2
+)
+
+0.4
+
+Riccati defect Da, β(x)
+
+(b) Quantitative Unit-Step Envelope (ν = 0)
+
+*
+β = √ a(a + 1) = √ 2 (sharp upper barrier U1/2
+)
+
+0.3
+0.2
+0.1
+0.0
+10−1
+
+100
+
+Argument x
+
+10−1
+
+10−2
+
+Theorem 4.1 envelope [Δstep, Δstep] ⋅ x
+Upper bound 2(ν + 1)/(a + S − )
+Exact x [(log I1) (x) − (log I0) (x)]
+Lower bound a/(a + S + ) (exact as x → ∞)
+0
+
+10−1
+
+101
+
+0
+
+100
+
+Argument x
+
+101
+
+Figure 1: (a) Complete 1-parameter Riccati defect trichotomy Da,β (x) at a = ν + 12 = 1 (ν = 12 ):
+√
+∗ , β = 2 gives the sharpest strictly negative
+β = 2 gives the sharpest strictly positive barrier U1/2
+√
+√
+barrier L∗1/2 , and β = 3/2 ∈ ( 2, 2) crosses zero uniquely at xcrit = 78.75 ≈ 8.874. (b) Exact
+normalized unit-step increment x ∆step (0, x) enclosed strictly between the Theorem 4.1 lower
+bound (exact as x → ∞) and upper bound (exact as x → 0+ ).
 (Lean 4: zone_upper_init_uniform, zone_lower_init_uniform.)
 Proof of (iii). To extend L∗ν < ρν < Uν∗ to all x > 0, suppose for contradiction
 q that the
@@ -698,84 +777,16 @@ x(a + Sν− )
 
 !
 
-S − − (a + 1)
 x
+S − − (a + 1)
 =
 > 0,
 = ν
-−
-−
-x(a + Sν )
-(a + Sν )(a + 1 + Sν− )
-6
+x(a + Sν− )
+(a + Sν− )(a + 1 + Sν− )
 
 (15)
 
-(a) Riccati Barrier Trichotomy (a = ν + 12 = 1)
-β = a = 1 (classical Amos U1/2)
-
-β = 3/2 ∈ (√ 2 , 2) (sign change at xcrit ≈ 8.87)
-*
-β = a + 1 = 2 (sharp lower barrier L1/2
-)
-
-0.15
-0.10
-0.05
-0.00
-
-−0.05
-10−1
-
-100
-
-Argument x
-
-100
-
-Normalized increment x Δstep(0, x)
-
-0.20
-
-Riccati defect Da, β(x)
-
-(b) Quantitative Unit-Step Envelope (ν = 0)
-
-*
-β = √ a(a + 1) = √ 2 (sharp upper barrier U1/2
-)
-
-10−1
-
-10−2
-
-Theorem 3 envelope [Δstep, Δstep] ⋅ x
-Upper bound 2(ν + 1)/(a + S − )
-Exact x [(log I1) (x) − (log I0) (x)]
-Lower bound a/(a + S + ) (exact as x → ∞)
-0
-
-10−1
-
-101
-
-0
-
-100
-
-Argument x
-
-101
-
-Figure 1: (a) Complete 1-parameter Riccati defect trichotomy Da,β (x) at a = ν + 12 = 1 (ν = 12 ):
-√
-∗ , β = 2 gives the sharpest strictly negative
-β = 2 gives the sharpest strictly positive barrier U1/2
-√
-√
-barrier L∗1/2 , and β = 3/2 ∈ ( 2, 2) crosses zero uniquely at xcrit = 78.75 ≈ 8.874. (b) Exact
-normalized unit-step increment x ∆step (0, x) enclosed strictly between the Theorem 4.1 lower
-bound (exact as x → ∞) and upper bound (exact as x → 0+ ).
 which by (6) is equivalent to Vν (x) < L∗ν (x). (Lean 4: phi_gap_V_to_Lstar, five_term_chain_st
 rict, riccati_crossing_contradiction.)
 
@@ -788,13 +799,13 @@ calibration identity (5) upgrades the qualitative bounds 0 < ρν − ρν+1 < 1
 asymptotically exact two-sided envelopes.
 Theorem 4.1 (Quantitative two-sided unit-step, Turán,
 For every
-p
 p and Riccati-derivative bounds).
+p
 real ν ≥ 0 and every x > 0, with a = ν + 12 , Sν+ = a(a + 1) + x2 , and Sν− = (a + 1)2 + x2 :
 (i) Unit-step logarithmic-derivative increment:
 ν + 21
-1
 2(ν + 1)
+1
 ′
 ′
 − < x .
@@ -803,14 +814,48 @@ real ν ≥ 0 and every x > 0, with a = ν + 12 , Sν+ = a(a + 1) + x2 , and Sν
 1
 x ν + 2 + Sν
 x ν + 2 + Sν
+7
 
 (16)
 
-The lower bound matches the exact weak-coupling asymptotic 2ν+1
-(1 + O(x−1 )) as x → ∞;
+The lower bound matches the exact weak-coupling asymptotic 2ν+1
+(1 + O(x−1 )) as x → ∞,
 2x2
+while the upper bound matches the exact strong-coupling asymptotic x1 (1 + O(x2 )) as x → 0+ .
+2(ν+1)
+Moreover, applying Theorem 3.2(iii) at order ν + 1 inside the recurrence ρ−1
++ ρν+1
+ν =
+x
+2(ν+1)
+∗
+−1
+∗
+yields the one-step iterated lower bound B ν (x) := ( x + Uν+1 (x)) < ρν (x) and the
+self-contained sharp upper pinch
+ 2ν + 1
+ν + 12
+2ν + 1
+∗
+=
++ O(x−3 )
++  < ∆step (ν, x) < Φ B ν (x) −
 1
-the upper bound matches the exact strong-coupling asymptotic x (1 + O(x2 )) as x → 0+ .
+x
+2x2
+x ν + 2 + Sν
+
+(x → ∞),
+(17)
+
+establishing limx→∞
+ing [12]).
+
+x2 ∆
+
+1
+step (ν, x) = ν + 2 with no external asymptotic tables (corroborat-
+
 (ii) Self-contained two-sided Turán difference bound:
 0 <
 
@@ -823,23 +868,20 @@ x
 
 ν + 32 + Sν
 
-1
 Sν+
+1
 + < x .
 1
 x ν + 2 + Sν
 
-(17)
+(18)
 
 Both outer bounds are asymptotically exact ∼ 1/x as x → ∞, and the left inequality
 unconditionally implies the strict Turán inequality Iν+1 (x)2 > Iν (x)Iν+2 (x) without any
 external import.
 (iii) Strict x-monotonicity of ρν : ρ′ν (x) = ρν (x) ∆step (ν, x) > 0, bounded two-sidedly by
 multiplying (16) by ρν (x) (or by L∗ν on the left and Uν∗ on the right).
-
-7
-
-(iv) Exact closed-form antiderivative: for any β > a > 0, the elementary function
+(iv) Exact closed-form antiderivative: for any β > a > 0, the elementary function
 Ha,β (x) := β log
 ′ (x) =
 satisfies −Ha,β
@@ -861,14 +903,14 @@ q
 and limx→∞ Ha,β (x) = 0.
 x(a+ β 2 +x2 )
 
-(18)
+(19)
 
 Consequently, for every 0 <
 
 x1 < x2 and mν,ν+1 (x) := log(Iν (x)/Iν+1 (x)),
 Ha,β+ (x1 ) − Ha,β+ (x2 ) < mν,ν+1 (x1 ) − mν,ν+1 (x2 ) < Ha,β− (x1 ) − Ha,β− (x2 ),
 
-(19)
+(20)
 
 and taking x2 → ∞ (where mν,ν+1 (x2 ) → 0) yields Ha,β+ (x) < mν,ν+1 (x) < Ha,β− (x)
 alongside the sharper direct sandwich − log Uν∗ (x) < mν,ν+1 (x) < − log L∗ν (x).
@@ -877,18 +919,18 @@ tracting 2a/x and applying Lemma 2.2 with β+
 −
 produces (16). Subtracting (16) from 1/x and simplifying via (15) and 1/x − a/(x(a + Sν+ )) =
 2
-Sν+ /(x(a + Sν+ )) yields (17); multiplying ρν − ρν+1 > 0 by Iν Iν+1 > 0 gives Iν+1
+Sν+ /(x(a + Sν+ )) yields (18); multiplying ρν − ρν+1 > 0 by Iν Iν+1 > 0 gives Iν+1
 > Iν Iν+2 . Part
 ′
-(iii) follows from (11). For (iv), differentiating (18) with S = x/S yields
+(iii) follows from (11). For (iv), differentiating (19) with S = x/S yields
 ′
 −Ha,β
 (x) = −
 
-βx
 ax
 β−a
 β 2 − a2
+βx
 +
 +
 =
@@ -900,9 +942,86 @@ x(a + S)
 S+a
 while writing Ha,β (x) = β log( S+β
 x ) − a log( x ) → 0 as x → ∞ (since (S + c)/x → 1) and
-integrating (16) over [x1 , x2 ] gives (19). (Lean 4: quantitative_unit_step_bounds, quantitative
-_turan_bounds, turan_quadratic_consequence, rho_deriv_eq_rho_mul_step, antiderivative_exa
-ct_deriv.)
+∗
+integrating (16) over [x1 , x2 ] gives (20). Finally, for (17), since ρν+1 < Uν+1
+and t 7→ (2(ν +
+∗
+−1
+1)/x + t)
+is strictly decreasing, B ν < ρν , hence ∆step = Φ(ρν ) − 2a/x < Φ(B ∗ν ) − 2a/x.
+∗ (x) = 1 − a+1 + a(a+1) + O(x−3 ) gives B ∗ (x)−1 = 1 + a + a(a+1) + O(x−3 ) and
+Expanding Uν+1
+ν
+x
+x
+2x2
+2x2
+a(a−1)
+∗
+∗
+a
+2a
+a
+−3
+−3
+B ν (x) = 1 − x + 2x2 + O(x ), whence Φ(B ν (x)) − x = x2 + O(x ) (verified symbolically
+in Python Suite 1). (Lean 4: quantitative_unit_step_bounds, quantitative_turan_bounds,
+turan_quadratic_consequence, rho_deriv_eq_rho_mul_step, antiderivative_exact_deriv,
+iterated_step_upper_pinch.)
+
+8
+
+Table 1: Exact Pythagorean rational witnesses in Q (Lean 4 Theorems 32–33 and Python Suite 2)
+compared against 30-digit zero-float rational-interval evaluations of ρν (x) and ∆step (ν, x).
+(ν, x)
+
+Radical
+
+Exact bound on ρν
+
+Exact ρν (x)
+
+Exact step bound (direction)
+
+Exact ∆step
+
+Exact Turán bound (direction)
+
+(0, 2)
+(0, 1/2)
+(1/2, 3/2)
+(1/2, 7/4)
+
+S− = 5/2
+S+ = 1
+S− = 5/2
+S+ = 9/4
+
+Lower L∗0 = 2/3
+Upper U0∗ = 1/3
+Lower L∗1/2 = 3/7
+∗ = 7/13
+Upper U1/2
+
+0.6977746580
+0.2424996126
+0.4381247263
+0.4908467471
+
+Upper ∆step = 1/3
+Lower ∆step = 2/3
+Upper ∆step = 4/7
+Lower ∆step = 16/91
+
+0.2353527688
+1.8812183157
+0.5109970038
+0.4035918769
+
+Lower ∆Tur = 1/6
+Upper ∆Tur = 4/3
+Lower ∆Tur = 2/21
+Upper ∆Tur = 36/91
 
 4.1
 
@@ -914,11 +1033,11 @@ r
 
 I1/2 (x) =
 
+r
+
 2
 sinh x,
 πx
-
-r
 
 I3/2 (x) =
 
@@ -940,28 +1059,26 @@ x
 
 where L(x) is the classical Langevin function of the 1D O(3) Heisenberg chain. Theorem 4.1
 specializes without any integer-order restriction to
-3
 1
+3
 1
 √
 √
 < (log I3/2 )′ (x) − (log I1/2 )′ (x) <
 < .
-2
-2
 x
-x(1 + 2 + x )
-x(1 + 4 + x )
+x(1 + 2 + x2 )
+x(1 + 4 + x2 )
 
-(20)
+(21)
 
 Moreover, at large x, L(x) = 1−1/x+O(e−2x ), and the exact algebraic identity Φ(1−1/x)−2/x =
 1
 1
 x
 2
-−2x ) → 1.
-x(x−1) (x > 1) confirms x ∆step ( 2 , x) = x−1 + O(e
+2 −2x ) → 1.
+x(x−1) (x > 1) confirms x ∆step ( 2 , x) = x−1 + O(x e
 Four exact rational Pythagorean points eliminate radicals completely and serve as zero-float
 regression locks in Lean 4 (pythagorean_witness_nu0, pythagorean_witness_nu_half) and Python
 (Table 1).
@@ -975,70 +1092,18 @@ We now apply Theorem 4.1 along unit-spaced grids ν0 + N to three exactly solubl
 lattice statistical physics whose transfer operators are diagonal in a β-independent harmonic
 basis [9, 7, 3, 10, 16].
 
-8
-
-Table 1: Exact Pythagorean rational witnesses in Q (Lean 4 Theorems 31–32 and Python Suite 2)
-compared against 30-digit zero-float rational-interval evaluations of ρν (x) and ∆step (ν, x).
-(ν, x)
-(0, 2)
-(0, 1/2)
-(1/2, 3/2)
-(1/2, 7/4)
-
 5.1
-
-Radical
-
-Exact bound on ρν
-
-Exact ρν (x)
-
-Exact step bound
-
-Exact ∆step
-
-Exact Turán bound
-
-S− = 5/2
-S+ = 1
-S− = 5/2
-S+ = 9/4
-
-L∗0 = 2/3
-U0∗ = 1/3
-L∗1/2 = 3/7
-∗ = 7/13
-U1/2
-
-0.6977746580
-0.2424996126
-0.4381247263
-0.4908467471
-
-∆step = 1/3
-∆step = 2/3
-∆step = 4/7
-∆step = 16/91
-
-0.2353527688
-1.8812183157
-0.5109970038
-0.4035918769
-
-∆Tur = 1/6
-∆Tur = 4/3
-∆Tur = 2/21
-∆Tur = 36/91
 
 Unified Gegenbauer–Haar Character Spectrum
 
 Proposition 5.1 (Exact Bessel transfer spectra and Casimir identification). Let β > 0 denote
-the bare coupling. The transfer-operator eigenvalues λr (β) > 0 in irreducible sector r, up to a
-sector-independent normalization constant, are given by:
+the bare coupling. For a single spatial plaquette (L = 1, or equivalently per unit spatial length on a
+periodic 2D spatial slice of L plaquettes where the finite-volume transfer eigenvalue is proportional
+to cr (β)L ), the per-plaquette character weights and 1D spin-chain transfer eigenvalues λr (β) > 0
+in irreducible sector r, up to a sector-independent normalization constant, are given by:
 (a) 2D U (1) Wilson LGT (Sp = β Re χ1 (U ) = β cos θ, sectors n ∈ Z≥0 , Casimir C2 (n) = n2 ):
-cn (β) =
-
 1
+cn (β) =
 π
 
 Z π
@@ -1066,6 +1131,8 @@ sin θ sin (2j + 1)θ e2β cos θ dθ =
 
 0
 
+9
+
 I2j+1 (2β)
 ,
 β
@@ -1074,7 +1141,7 @@ I2j+1 (2β)
 
 κ = 2.
 
-(c) 1D O(N ) classical spin chain (N ≥ 2, spins st ∈ S N −1 , bond weight eβst ·st+1 , spherical(N )
+(c) 1D O(N ) classical spin chain (N ≥ 2, spins st ∈ S N −1 , bond weight eβst ·st+1 , spherical(N )
 harmonic degree ℓ ∈ Z≥0 , Laplace–Beltrami Casimir C2 (ℓ) = ℓ(ℓ + N − 2) [16]):
    2 (N −2)/2
 
@@ -1107,8 +1174,8 @@ m=0
 
 ′
 
-
-C2 (n ) − C2 (n),
+C2 (n ) − C2 (n),
+
 
 4 C (j ′ ) − C (j) ,
 
@@ -1125,7 +1192,7 @@ m=0
 2D U (1) (k = n′ − n),
 2D SU (2) (k = 2(j ′ − j)),
 
-(21)
+(22)
 
 1D O(N ) (k = ℓ′ − ℓ).
 
@@ -1139,50 +1206,49 @@ I2j+1 (2β) = (2j + 1)
 ,
 2β
 β
-and dividing by dj = 2j + 1 gives cj (β) = I2j+1 (2β)/β. For (c), Funk–Hecke diagoR1
+and dividing by dj = 2j + 1 gives cj (β) = I2j+1 (2β)/β. For (c), Funk–Hecke diagonalization on
+R1
 ((N −2)/2)
-nalization on S N −1 reduces λℓ (β) to the Gegenbauer integral −1
 Cℓ
+S N −1 (N ≥ 3) reduces λℓ (β) to the ultraspherical Gegenbauer integral −1
 (u)eβu (1 −
 ((N −2)/2)
 
 u2 )(N −3)/2 du/Cℓ
-(1) ∝ β −(N −2)/2 Iℓ+(N −2)/2 (β) [16] (reducing at N = 3 to Legenp
-dre polynomials Pℓ and π/(2β)Iℓ+1/2 (β)). The exact Taylor moments of all three Haar
-integrals are independently verified symbolically in Python Suite 6. Finally, telescoping
-Pk−1
-N −2 2
-2
-2
-m=0 (2(νr + m) + 1) = (νr + k) − νr and expanding (ℓ +
-2 ) yields (21). (Lean 4:
-casimir_sum_exact, oN_casimir_scaling_identity.)
-9
+(1) ∝ β −(N −2)/2 Iℓ+(N −2)/2 (β) [16] (reducing at N = 3 to Legendre
+p
+polynomials Pℓ and π/(2β)Iℓ+1/2 (β)), while the N = 2 limit recovers the Chebyshev/Fourier
+case cos(ℓθ) and Iℓ (β) of part (a). The exact Taylor moments of all three Haar integrals are
+P
+independently verified symbolically in Python Suite 6. Finally, telescoping k−1
+m=0 (2(νr + m) +
+1) = (νr + k)2 − νr2 and expanding (ℓ + N 2−2 )2 yields (22). (Lean 4: casimir_sum_exact,
+oN_casimir_scaling_identity.)
 
-5.2
+5.2
 
 Two-Sided Quantitative Feynman–Hellmann Mass-Gap Bounds
 
 For any two sectors r < r′ separated by k := νr′ − νr ∈ Z≥1 unit steps, the relative mass gap is
 mr,r′ (β) := log
 
-λr (β)
 Iν (κβ)
+λr (β)
 = log r
 > 0.
-′
-λr (β)
+λr′ (β)
 Iνr′ (κβ)
 
 Because the character / spherical-harmonic eigenbasis is independent of β, the exact diagonal
 Feynman–Hellmann identity applies without perturbation theory:
+−
+
 k−1
 X
 
 d
-′
+mr,r′ (β) = κ Lνr′ (κβ) − Lνr (κβ) = κ
 ∆step (νr + m, κβ).
-− mr,r (β) = κ Lνr′ (κβ) − Lνr (κβ) = κ
 dβ
 m=0
 
@@ -1194,19 +1260,16 @@ k = νr′ − νr ∈ Z≥1 and set x := κβ, νm := νr + m. Then for every b
 k−1
 X
 νm + 12
+2(νm + 1)
 d
 k
-2(νm + 1)
-′
+′ (β) < κ
  <
 
 <
 −
 m
 .
-(β)
-<
-κ
 r,r
 −
 +
@@ -1216,7 +1279,7 @@ dβ
 β
 m=0 x νm + 2 + Sνm (x)
 m=0 x νm + 2 + Sνm (x)
-(22)
+(23)
 In particular, every character-sector mass gap mr,r′ (β) is strictly decreasing in β, with decay
 rate strictly bounded above by k/β.
 
@@ -1225,97 +1288,6 @@ rate strictly bounded above by k/β.
 k−1
 X
 
-(ii) Two-sided closed-form mass-gap envelope:
-k−1
-X
-m=0
-
-log
-
-k−1
-X
-1
-1
-′
-log ∗
-<
-m
-(β)
-<
-.
-r,r
-Uν∗m (κβ)
-L
-νm (κβ)
-m=0
-
-(23)
-
-(iii) Universal weak-coupling Casimir scaling: as β → ∞, the lower bound in (22) is
-asymptotically exact and yields
-
-lim β
-
-β→∞
-
-2
-
-
-
-
-
-1
-′
-
-
- 2 C2 (n ) − C2 (n) ,
-
-d
-ν 2′ − νr2
-= C2 (j ′ ) − C2 (j),
-− mr,r′ (β) = r
-
-dβ
-2κ
-
- 1 C (N ) (ℓ′ ) − C (N ) (ℓ),
-2
-2
-2
-
-
-2D U (1),
-2D SU (2),
-
-(24)
-
-1D O(N ).
-
-Proof. Summing Theorem 4.1(i) over m = 0, . . . , k − 1 at argument x = κβ and multiplying by κ yields (22), with the outer right-hand side κ · k/(κβ) = k/β. Writing mr,r′ (β) =
-Pk−1
-m=0 (− log ρνm (κβ)) and applying Theorem 3.2(iii) yields (23). For (24), as x = κβ → ∞,
-−1 )) (from (8) and ρ (x) = 1 − 2ν+1 + 4ν 2 −1 + O(x−3 ), matching our
-m +1
-∆step (νm , x) = 2ν2x
-ν
-2 (1 + O(x
-2x
-8x2
-νm +1/2
-2
-lower bound’s leading term x2 exactly); multiplying by κβ = x2 /κ and summing via (21)
-gives (24). (Lean 4: grid_telescoping_step_bounds, fh_u1_quantitative_gap_deriv, fh_su2_qua
-ntitative_gap_deriv, fh_oN_spin_chain_quantitative, langevin_o3_half_integer_lock.)
-
-6
-
-Formalization Architecture, Boundary, and Zero-Float Verification
-
-6.1
-
-Standalone Zero-Mathlib Lean 4.36.0 Formalization and Honest Boundary
-
-Every algebraic, ordered-field, Riccati-defect, finite-partial-sum, quantitative-bound, telescoping, Feynman–Hellmann, and exact rational Pythagorean-witness theorem in Sections 2–5
 10
 
 2.25
@@ -1323,7 +1295,7 @@ Every algebraic, ordered-field, Riccati-defect, finite-partial-sum, quantitative
 2D U(1) (n = 0 → 1, ΔC2 = 1)
 2D SU(2) (j = 0 → 12 , ΔC2 = 34 )
 1D O(3) (ℓ = 0 → 1, ΔC2 = 2)
-Theorem 5 lower bound (U(1))
+Theorem 5.2 lower bound (U(1))
 
 2.00
 
@@ -1384,47 +1356,94 @@ two-sided envelopes for 2D U (1) fundamental string tension m0,1 , 2D SU (2) fun
 m0,1/2 , and 1D O(3) Heisenberg gap m0,1 (ν = 12 ), all lying strictly below the universal 1/β ceiling.
 (b) Weak-coupling convergence of β 2 (−m′r,r′ (β))/cCas to 1 across all three models (cCas = 12 , 43 , 1
 respectively).
-is formalized in lean/RecurrenceAmosFH.lean (32 audited theorems, compiled with lean
--DwarningAsError=true under Lean 4.36.0 using Init.Grind.Ring and Init.Grind.Ordered
-alone—zero Mathlib dependencies, zero sorry, zero warnings, zero native_decide). Running
-lean/AuditAxioms.lean confirms that all 32 theorems depend strictly on Lean’s three standard
-axioms [propext, Classical.choice, Quot.sound].
-Table 2 records the exact boundary between what is checked inside the Lean 4.36.0 kernel
-and what is proved in classical real-analytic prose (and corroborated by exact rational-interval /
-symbolic computation).
+(ii) Two-sided closed-form mass-gap envelope:
+k−1
+X
+m=0
 
-6.2
+log
 
-AST-Audited Zero-Float Symbolic and Rational-Interval Verification
+k−1
+X
+1
+1
+′ (β) <
+<
+m
+log ∗
+.
+r,r
+∗
+Uνm (κβ)
+Lνm (κβ)
+m=0
 
-To eliminate floating-point rounding artifacts present in Version 1’s mpmath check, the companion
-script src/exact_verify.py and test suite tests/test_recurrence_amos_fh.py are audited by
-src/ast_zero_float_audit.py, which inspects the Python AST and forbids all float/complex
-literals, float()/evalf() calls, and math/numpy/scipy/mpmath imports. Modified Bessel ratios
-√
-ρν (x) and square roots q are enclosed by pure-integer Newton isqrt and exact geometric-tail
-fractions.Fraction intervals of width < 10−30 .
-Six suites execute under pytest -W error (8/8 passing): (1) 9 exact SymPy symbolic
-identities; (2) all 4 Pythagorean witnesses of Table 1; (3) a 90-point rational-interval grid across
-1 1 1
-ν ∈ {0, 41 , 12 , 1, 32 , 2, 25 , 3, 5} and x ∈ { 10
-, 4 , 2 , 1, 32 , 2, 4, 8, 16, 32} verifying the 5-term chain (14),
-global rational sandwich (13), and two-sided envelopes (16)–(17) at every point (representative
-rows in Table 3); (4) exact rational Taylor-enclosure verification of ρ1/2 (x) = coth x − 1/x at 6
-points; (5) quantitative Feynman–Hellmann decay bounds and Casimir ratios across 2D U (1), 2D
-SU (2), and 1D O(3) Heisenberg (Table 4); (6) exact symbolic verification of 36 Haar/Gegenbauer
-Taylor moments across U (1), SU (2), and O(3).
+(24)
 
-7
+(iii) Universal weak-coupling Casimir scaling: as β → ∞, the lower bound in (23) is
+asymptotically exact and yields
+
 
-Conclusion and Reproducibility
+lim β 2 −
 
-We have shown that the algebraic calibration behind Version 1’s elementary recurrence–Amos
-argument embeds naturally into
-p a complete two-parameter theory: the exact Riccati defect classification of Ba,β (x) = x/(a + β 2 + x2 ) isolates Uν∗ and L∗ν as the unique optimal global barriers,
+β→∞
+
+
+
+1
+′ ) − C (n) ,
+
+C
+(n
+
+2
+2
+2
+
+
+d
+ν 2′ − νr2
+mr,r′ (β) = r
+= C2 (j ′ ) − C2 (j),
+
+dβ
+2κ
+
+ 1 C (N ) (ℓ′ ) − C (N ) (ℓ),
+2
+2
+2
+
+
+2D U (1),
+2D SU (2),
+
+(25)
+
+1D O(N ).
+
+Proof. Summing Theorem 4.1(i) over m = 0, . . . , k − 1 at argument x = κβ and multiplying by κ yields (23), with the outer right-hand side κ · k/(κβ) = k/β. Writing mr,r′ (β) =
+Pk−1
+m=0 (− log ρνm (κβ)) and applying Theorem 3.2(iii) yields (24). For (25), the self-contained
+two-sided pinch (17) gives limx→∞ x2 ∆step (νm , x) = νm + 12 = 12 (2νm +1) for each m = 0, . . . , k −1;
+multiplying by κβ 2 = x2 /κ and summing via (22) yields (25). (On a 2D periodic slice of L
+spatial links, the finite-volume sector gap is L mr,r′ (β), multiplying all bounds in (23)–(25) by
+L.) (Lean 4: grid_telescoping_step_bounds, fh_u1_quantitative_gap_deriv, fh_su2_quantitat
+ive_gap_deriv, fh_oN_spin_chain_quantitative, langevin_o3_half_integer_lock.)
+
+6
+
+Formalization Architecture, Boundary, and Zero-Float Verification
+
+6.1
+
+Standalone Zero-Mathlib Lean 4.36.0 Formalization and Honest Boundary
+
+Every algebraic, ordered-field, Riccati-defect, finite-partial-sum, quantitative-bound, iteratedpinch, telescoping, Feynman–Hellmann, and exact rational Pythagorean-witness theorem
+in Sections 2–5 is formalized in lean/RecurrenceAmosFH.lean (33 audited theorems, compiled with lean -DwarningAsError=true under Lean 4.36.0 using Init.Grind.Ring and
 11
 
-Table 2: Formalization boundary between standalone zero-Mathlib Lean 4.36.0 (32 audited
+Table 2: Formalization boundary between standalone zero-Mathlib Lean 4.36.0 (33 audited
 theorems), classical real-analytic prose proofs, and AST zero-float Python/SymPy verification (6
 suites, 8/8 pytest).
 Mathematical Component
@@ -1453,10 +1472,11 @@ Quantitative
 unit-step,
 ′
 Turán, ρ′ν , Ha,β
-(Thm. 4.1)
+, iterated
+pinch (Thm. 4.1)
 
 Complete algebraic/ordered-field
-core (Theorems 19–23).
+core (Theorems 19–24).
 
 2D U (1)/SU (2) & 1D O(N )
 FH bounds, Langevin lock
@@ -1467,26 +1487,64 @@ cancellation, Casimir identity, ν =
 1
 lock, Pythagorean witnesses
 2
-(Theorems 24–32).
+(Theorems 25–33).
 
-Symbolic identity check (Suite 1); 90point rational interval
-√ audit (Suite 3).
-Real existence of · and compactness
-infimum c = inf E± proved in Sec. 3;
-sign-change witness in pytest.
+Symbolic identity check (Suite 1); 90point rational interval √
+audit (Suite 3).
+Real existence of
+· and ordercompleteness infimum c = inf E±
+proved in Sec. 3; sign-change witness
+in pytest.
 Limit passage N → ∞ of positive convergent Gamma power series proved
 in Sec. 3; 30-digit series enclosures in
 Suite 3.
-FTC integration over [x1 , x2 ] and x2 →
-∞ limit proved in Sec. 4; checked on 90
-grid points (Suite 3).
+FTC integration over [x1 , x2 ], x2 → ∞
+limit, and O(x−3 ) expansion of Φ(B ∗ν )
+proved in Sec. 4; checked in Suites 1 &
+3.
 Exact Haar/Gegenbauer integrals
 proved in Prop. 5.1; 36 exact symbolic
 Taylor moments (Suite 6); 6 Langevin
 points (Suite 4); 5-coupling model
 audit (Suite 5).
 
-Table 3: Representative rows of the 90-point zero-float rational-interval audit (Suite 3) for
+Init.Grind.Ordered alone—zero Mathlib dependencies, zero sorry, zero warnings, zero
+native_decide). Running lean/AuditAxioms.lean confirms that all 33 theorems depend
+strictly on Lean’s three standard axioms [propext, Classical.choice, Quot.sound].
+Table 2 records the exact boundary between what is checked inside the Lean 4.36.0 kernel
+and what is proved in classical real-analytic prose (and corroborated by exact rational-interval /
+symbolic computation).
+
+6.2
+
+AST-Audited Zero-Float Symbolic and Rational-Interval Verification
+
+To eliminate floating-point rounding artifacts present in Version 1’s mpmath check, the companion
+script src/exact_verify.py and test suite tests/test_recurrence_amos_fh.py are audited by
+src/ast_zero_float_audit.py, which inspects the Python AST and forbids all float/complex
+literals, float()/evalf() calls, and math/numpy/scipy/mpmath imports. Modified Bessel ratios
+√
+ρν (x) and square roots q are enclosed by pure-integer Newton isqrt and exact geometric-tail
+fractions.Fraction intervals of width < 10−30 .
+Six suites execute under pytest -W error (8/8 passing): (1) 10 exact SymPy symbolic identities (including the iterated upper pinch (17)); (2) all 4 Pythagorean witnesses of Table 1; (3) a 901 1 1
+point rational-interval grid across ν ∈ {0, 14 , 12 , 1, 32 , 2, 52 , 3, 5} and x ∈ { 10
+, 4 , 2 , 1, 32 , 2, 4, 8, 16, 32}
+verifying the 5-term chain (14), global rational sandwich (13), and two-sided envelopes (16)–(18)
+at every point (representative rows in Table 3); (4) exact rational Taylor-enclosure verification
+of ρ1/2 (x) = coth x − 1/x at 6 points; (5) quantitative Feynman–Hellmann decay bounds and
+Casimir ratios across 2D U (1), 2D SU (2), and 1D O(3) Heisenberg (Table 4); (6) exact symbolic
+verification of 36 Haar/Gegenbauer Taylor moments across U (1), SU (2), and O(3).
+
+7
+
+Conclusion and Reproducibility
+
+We have shown that the algebraic calibration behind Version 1’s elementary recurrence–Amos
+argument embeds naturally into
+p a complete two-parameter theory: the exact Riccati defect classification of Ba,β (x) = x/(a + β 2 + x2 ) isolates Uν∗ and L∗ν as the unique optimal global barriers,
+12
+
+Table 3: Representative rows of the 90-point zero-float rational-interval audit (Suite 3) for
 Theorem 4.1: two-sided bounds on ∆step (ν, x) = Lν+1 (x)−Lν (x) and ∆Tur (ν, x) = ρν (x)−ρν+1 (x)
 (rounded to 8 decimals from exact 30-digit Fraction intervals).
 (ν, x)
@@ -1577,27 +1635,7 @@ Theorem 4.1: two-sided bounds on ∆step (ν, x) = Lν+1 (x)−Lν (x) and ∆Tu
 0.06250000
 0.25000000
 
-a zero-tail-estimate k-cancellation power-series argument initializes both barriers uniformly for
-all real ν ≥ 0, and generalized calibration immediately delivers asymptotically exact two-sided
-envelopes for both unit-step logarithmic-derivative increments and Turán differences, together
-with unified Feynman–Hellmann decay bounds and universal Casimir scaling for 2D U (1), 2D
-SU (2), and 1D O(N ) lattice models.
-All Lean 4.36.0 proofs, exact zero-float Python/SymPy verification scripts, test suites, certificate data, and figure generators are archived under the MIT license at https://github.com/llu
-iseriksson/recurrence-amos-fh-2d-lgt-v2 (release tag v1.0.0) and mirrored with the canonical AIRR.SCIENCE record https://airr.science/papers/ARR-2026-5PXDYNR2ER89HTQG/.
-
-A
-
-Audited Standalone Zero-Mathlib Lean 4.36.0 Theorem Index
-
-All 32 audited theorems in lean/RecurrenceAmosFH.lean compile under Lean 4.36.0 with
--DwarningAsError=true and zero Mathlib imports, and lean/AuditAxioms.lean certifies that
-every theorem uses strictly [propext, Classical.choice, Quot.sound]:
--- Section 1: Exact Calibration & Quantitative Bidirectional Equivalence (Theorems 1-6)
-RecurrenceAmosFH.amos_calibration_exact -- Phi(x/(a+s)) = 2a/x
-
-12
-
-Table 4: Zero-float exact verification of Theorem 5.2 across bare couplings β ∈ {1/2, 1, 2, 4, 16}
+Table 4: Zero-float exact verification of Theorem 5.2 across bare couplings β ∈ {1/2, 1, 2, 4, 16}
 (Suite 5): fundamental mass-gap decay rates −m′ (β) enclosed by exact bounds [lo, hi] and
 normalized Casimir ratios RCas := β 2 (−m′ (β))/cCas → 1.
 2D U (1) (m0,1 , cCas = 12 )
@@ -1686,6 +1724,23 @@ hi (RCas )
 0.13706 (1.304)
 0.01095 (1.067)
 
+a zero-tail-estimate k-cancellation power-series argument initializes both barriers uniformly for
+all real ν ≥ 0, and generalized calibration immediately delivers asymptotically exact two-sided
+envelopes for both unit-step logarithmic-derivative increments and Turán differences, together
+with unified Feynman–Hellmann decay bounds and universal Casimir scaling for 2D U (1), 2D
+SU (2), and 1D O(N ) lattice models.
+All Lean 4.36.0 proofs, exact zero-float Python/SymPy verification scripts, test suites, certificate data, and figure generators are archived under the MIT license at https://github.com/llu
+iseriksson/recurrence-amos-fh-2d-lgt-v2 (release tag v1.0.1) and mirrored with the canonical AIRR.SCIENCE record https://airr.science/papers/ARR-2026-5PXDYNR2ER89HTQG/.
+
+A
+
+Audited Standalone Zero-Mathlib Lean 4.36.0 Theorem Index
+
+All 33 audited theorems in lean/RecurrenceAmosFH.lean compile under Lean 4.36.0 with
+-DwarningAsError=true and zero Mathlib imports, and lean/AuditAxioms.lean certifies that
+every theorem uses strictly [propext, Classical.choice, Quot.sound]:
+-- Section 1: Exact Calibration & Quantitative Bidirectional Equivalence (Theorems 1-6)
+RecurrenceAmosFH.amos_calibration_exact -- Phi(x/(a+s)) = 2a/x
 RecurrenceAmosFH.phi_difference_factorization -- Phi(t)-Phi(u) = (u-t)*(1+1/(t*u))
 RecurrenceAmosFH.phi_strict_antitone_iff -- Phi(u) < Phi(t) <-> t < u
 RecurrenceAmosFH.generalized_calibration_exact -- Phi(x/(a+S)) = 2a/x + (beta^2-a^2)/(x*(a+S))
@@ -1698,20 +1753,24 @@ RecurrenceAmosFH.riccati_defect_neg_optimal -- a+1 <= beta -> D < 0; boundary ex
 RecurrenceAmosFH.riccati_defect_sign_change_window-- sign change in a*(a+1) < beta^2 < (a+1)^2
 RecurrenceAmosFH.phi_gap_V_to_Lstar -- Phi(V)-Phi(L*) = x/((a+Sm)*(a+1+Sm)) > 0
 RecurrenceAmosFH.five_term_chain_strict -- V < L* < rho < U* < U
-RecurrenceAmosFH.riccati_crossing_contradiction -- upper & lower first-crossing contradiction
+
+13
+
+RecurrenceAmosFH.riccati_crossing_contradiction -- upper & lower first-crossing contradiction
 -- Section 3: Real-Order Series Termwise Initialization (Theorems 14-18)
 RecurrenceAmosFH.pochhammer_pos -- (nu+1)_k > 0 for real nu >= 0
 RecurrenceAmosFH.series_ratio_termwise_upper -- B_{N+1} < A_{N+1} for all N >= 0
 RecurrenceAmosFH.zone_upper_init_uniform -- x^2 <= nu+3/2 -> x/(2(nu+1)) <= U*_nu
 RecurrenceAmosFH.series_k_cancellation_and_lower_bound -- A_{N+1}-B_{N+1} < x^2/(4(nu+1)(nu+2))*B_{N+1}
 RecurrenceAmosFH.zone_lower_init_uniform -- x^2 <= 2nu+4 -> L*_nu <= x/(2(nu+1)+x^2/(2(nu+2)))
--- Section 4: Quantitative Two-Sided Unit-Step, Turan & Riccati-Derivative Bounds (Theorems 19-23)
+-- Section 4: Quantitative Two-Sided Unit-Step, Turan, Riccati-Derivative & Pinch Bounds (Theorems 19-24)
 RecurrenceAmosFH.quantitative_unit_step_bounds -- a/(x(a+Sp)) < step < 2(nu+1)/(x(a+Sm)) < 1/x
 RecurrenceAmosFH.quantitative_turan_bounds -- x/((a+Sm)(a+1+Sm)) < rho0-rho1 < Sp/(x(a+Sp)) < 1/x
 RecurrenceAmosFH.turan_quadratic_consequence -- I0*I2 < I1^2
 RecurrenceAmosFH.rho_deriv_eq_rho_mul_step -- rho’ = rho * step and two-sided bounds
 RecurrenceAmosFH.antiderivative_exact_deriv -- -H’_{a,beta}(x) = (beta^2-a^2)/(x(a+S))
--- Section 5: Grid Telescoping, O(N) Casimir & 2D LGT Feynman-Hellmann Bounds (Theorems 24-30)
+RecurrenceAmosFH.iterated_step_upper_pinch -- B_iter < rho0 and step < Phi(B_iter)-(2nu+1)/x
+-- Section 5: Grid Telescoping, O(N) Casimir & 2D LGT Feynman-Hellmann Bounds (Theorems 25-31)
 RecurrenceAmosFH.grid_telescoping_step_bounds -- k-step telescoping bounds < k/x
 RecurrenceAmosFH.casimir_sum_exact -- sum_{m<k} (2(nu0+m)+1) = (nu0+k)^2 - nu0^2
 RecurrenceAmosFH.oN_casimir_scaling_identity -- nu_{lp}^2 - nu_l^2 = lp(lp+N-2) - l(l+N-2)
@@ -1719,7 +1778,7 @@ RecurrenceAmosFH.fh_u1_quantitative_gap_deriv -- 2D U(1) Wilson LGT two-sided de
 RecurrenceAmosFH.fh_su2_quantitative_gap_deriv -- 2D SU(2) prefactor cancel + 4*Delta C2 + bounds
 RecurrenceAmosFH.fh_oN_spin_chain_quantitative -- 1D O(N) prefactor cancel + two-sided bounds
 RecurrenceAmosFH.langevin_o3_half_integer_lock -- nu=1/2 bounds + Phi(1-1/x)-2/x = 1/(x(x-1))
--- Section 6: Exact Pythagorean Rational Witnesses in Q (Theorems 31-32)
+-- Section 6: Exact Pythagorean Rational Witnesses in Q (Theorems 32-33)
 RecurrenceAmosFH.pythagorean_witness_nu0 -- (nu,x) = (0,2) and (0,1/2)
 RecurrenceAmosFH.pythagorean_witness_nu_half -- (nu,x) = (1/2,3/2) and (1/2,7/4)
 
@@ -1730,9 +1789,7 @@ Computation, 28(125):239–251, 1974.
 American Mathematical Society, 141(2):523–532, 2013.
 [3] J.-M. Drouffe and J.-B. Zuber. Strong coupling and mean field methods in lattice gauge
 theories. Physics Reports, 102(1–2):1–119, 1983.
-13
-
-[4] Lluis Eriksson. A dual-barrier proof and standalone Lean 4 formalization of the twosided Amos bounds and unconditional consumers for modified Bessel function ratios.
+[4] Lluis Eriksson. A dual-barrier proof and standalone Lean 4 formalization of the twosided Amos bounds and unconditional consumers for modified Bessel function ratios.
 AIRR.SCIENCE, https://airr.science/papers/ARR-2026-17K7KRR6NH9ZVAEJ/, 2026.
 [5] Lluis Eriksson. A machine-checked proof of an Amos-type bound for modified Bessel ratios
 at real order. AIRR.SCIENCE, https://airr.science/papers/ARR-2026-3AJ7W5BS3N9
@@ -1747,7 +1804,9 @@ Mathematical Analysis and Applications, 408(1):91–101, 2013.
 1975.
 [10] I. Montvay and G. Münster. Quantum Fields on a Lattice. Cambridge Monographs on
 Mathematical Physics. Cambridge University Press, 1994.
-[11] I. Nåsell. Rational bounds for ratios of modified Bessel functions. SIAM Journal on
+14
+
+[11] I. Nåsell. Rational bounds for ratios of modified Bessel functions. SIAM Journal on
 Mathematical Analysis, 9(1):1–11, 1978.
 [12] F. W. J. Olver, A. B. Olde Daalhuis, D. W. Lozier, B. I. Schneider, R. F. Boisvert, C. W.
 Clark, B. R. Miller, B. V. Saunders, H. S. Cohl, and M. A. McClain. NIST digital library of
@@ -1760,6 +1819,6 @@ Journal of Mathematical Analysis and Applications, 526(1):127211, 2023.
 [16] H. E. Stanley. Exact solution for a linear chain of isotropically interacting classical spins of
 arbitrary dimensionality. Physical Review, 179(2):570–577, 1969.
 
-14
+15
 
 

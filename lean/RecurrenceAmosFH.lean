@@ -848,6 +848,49 @@ theorem antiderivative_exact_deriv (a beta x S : F)
     clear ha hbeta hSb0 hp1 h1; grind
   rw [h1, h2]
 
+/-- Theorem 23b (33rd audited theorem): One-step recurrence upper pinch `Delta_step(nu, x) < Phi(B_iter) - (2*nu+1)/x`
+    from `rho_{nu+1} < U1` and recurrence `1/rho_nu = 2*(nu+1)/x + rho_{nu+1}`, yielding the exact
+    asymptotic constant `(2*nu+1)/(2*x^2)` self-containedly without external asymptotic tables. -/
+theorem iterated_step_upper_pinch
+    (x nu I0 I1 I2 U1 : F)
+    (hx : 0 < x) (hnu : 0 ≤ nu) (hI0 : 0 < I0) (hI1 : 0 < I1) (hI2 : 0 < I2)
+    (hrec1 : I0 - I2 = 2 * (nu + 1) / x * I1)
+    (hU1 : I2 / I1 < U1) :
+    let rho0 := I1 / I0
+    let rho1 := I2 / I1
+    let B_iter := 1 / (2 * (nu + 1) / x + U1)
+    B_iter < rho0 ∧
+    1 / x - (rho0 - rho1) < phi B_iter - 2 * (nu + 1 / 2) / x := by
+  intro rho0 rho1 B_iter
+  have hx0 : x ≠ 0 := ne_zero_of_pos hx
+  have hI00 : I0 ≠ 0 := ne_zero_of_pos hI0
+  have hI10 : I1 ≠ 0 := ne_zero_of_pos hI1
+  have h01 : (0 : F) < 1 := OrderedRing.zero_lt_one
+  have h20 : (2 : F) ≠ 0 := ne_zero_of_pos two_pos
+  have hrho0 : 0 < rho0 := div_pos_of_pos hI1 hI0
+  have hrho1 : 0 < rho1 := div_pos_of_pos hI2 hI1
+  have hU1_pos : 0 < U1 := by grind
+  have h2nu1x : 0 < 2 * (nu + 1) / x := div_pos_of_pos (by grind) hx
+  have hrho1_rec : rho1 = 1 / rho0 - 2 * (nu + 1) / x :=
+    rec_ratio_eq x (2 * (nu + 1)) I0 I1 I2 hI00 hI10 hrec1
+  have hinv_rho0 : 1 / rho0 = 2 * (nu + 1) / x + rho1 := by
+    clear hU1 hU1_pos h2nu1x; grind
+  have hden1 : 0 < 2 * (nu + 1) / x + rho1 := by grind
+  have hden2 : 0 < 2 * (nu + 1) / x + U1 := by grind
+  have hBpos : 0 < B_iter := div_pos_of_pos h01 hden2
+  have hBlt : B_iter < rho0 := by
+    have hlt := div_lt_div_of_pos_left h01 hden1 (by grind : 2 * (nu + 1) / x + rho1 < 2 * (nu + 1) / x + U1)
+    have hr0eq : 1 / (2 * (nu + 1) / x + rho1) = rho0 := by
+      rw [← hinv_rho0]; have hrho00 : rho0 ≠ 0 := ne_zero_of_pos hrho0; clear hlt hU1 hrec1; grind
+    rw [hr0eq] at hlt
+    exact hlt
+  have hphi := (phi_strict_antitone_iff B_iter rho0 hBpos hrho0).mpr hBlt
+  have hstep_phi : 1 / x - (rho0 - rho1) = phi rho0 - 2 * (nu + 1 / 2) / x := by
+    rw [hrho1_rec]; unfold phi
+    clear hU1 hU1_pos h2nu1x hinv_rho0 hden1 hden2 hBpos hBlt hphi hrec1
+    grind
+  exact ⟨hBlt, by grind⟩
+
 /-! ## Section 5: Grid Telescoping, Universal O(N) Casimir Identity, and 2D LGT Feynman-Hellmann Bounds -/
 
 /-- Finite sum of `f 0 + ... + f (k - 1)` in `F`. -/

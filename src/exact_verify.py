@@ -142,7 +142,15 @@ def suite_1_symbolic_identities() -> dict:
     nu_lp = lp + (N - 2) / sp.Integer(2)
     assert sp.simplify((nu_lp**2 - nu_l**2) - (lp * (lp + N - 2) - l * (l + N - 2))) == 0
 
-    return {"identities_verified": 9, "status": "PASS"}
+    # 10. One-step recurrence iterated upper pinch matches exact 1/x^2 leading constant a = nu + 1/2
+    invx = sp.symbols("invx", positive=True)
+    Sp1 = sp.sqrt((a + 1) * (a + 2) + 1 / invx**2)
+    U1 = (1 / invx) / (a + 1 + Sp1)
+    B_iter = 1 / ((2 * a + 1) * invx + U1)
+    gap_iter_series = sp.series(1 / B_iter - B_iter - 2 * a * invx, invx, 0, 3).removeO()
+    assert sp.simplify(gap_iter_series - a * invx**2) == 0
+
+    return {"identities_verified": 10, "status": "PASS"}
 
 
 def suite_2_pythagorean_witnesses() -> dict:

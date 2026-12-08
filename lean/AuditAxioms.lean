@@ -23,6 +23,7 @@ import RecurrenceAmosFH
 #print axioms RecurrenceAmosFH.turan_quadratic_consequence
 #print axioms RecurrenceAmosFH.rho_deriv_eq_rho_mul_step
 #print axioms RecurrenceAmosFH.antiderivative_exact_deriv
+#print axioms RecurrenceAmosFH.iterated_step_upper_pinch
 #print axioms RecurrenceAmosFH.grid_telescoping_step_bounds
 #print axioms RecurrenceAmosFH.casimir_sum_exact
 #print axioms RecurrenceAmosFH.oN_casimir_scaling_identity

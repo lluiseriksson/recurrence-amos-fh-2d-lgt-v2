@@ -21,7 +21,7 @@ def test_ast_zero_float_audit() -> None:
 def test_symbolic_identities() -> None:
     out = exact_verify.suite_1_symbolic_identities()
     assert out["status"] == "PASS"
-    assert out["identities_verified"] == 9
+    assert out["identities_verified"] == 10
 
 
 def test_pythagorean_witnesses() -> None:
