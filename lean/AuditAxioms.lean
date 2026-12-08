@@ -1,0 +1,34 @@
+import RecurrenceAmosFH
+
+#print axioms RecurrenceAmosFH.amos_calibration_exact
+#print axioms RecurrenceAmosFH.phi_difference_factorization
+#print axioms RecurrenceAmosFH.phi_strict_antitone_iff
+#print axioms RecurrenceAmosFH.generalized_calibration_exact
+#print axioms RecurrenceAmosFH.logderiv_and_step_factorization
+#print axioms RecurrenceAmosFH.unit_step_and_turan_iff_sandwich
+#print axioms RecurrenceAmosFH.riccati_defect_exact
+#print axioms RecurrenceAmosFH.riccati_defect_pos_optimal
+#print axioms RecurrenceAmosFH.riccati_defect_neg_optimal
+#print axioms RecurrenceAmosFH.riccati_defect_sign_change_window
+#print axioms RecurrenceAmosFH.phi_gap_V_to_Lstar
+#print axioms RecurrenceAmosFH.five_term_chain_strict
+#print axioms RecurrenceAmosFH.riccati_crossing_contradiction
+#print axioms RecurrenceAmosFH.pochhammer_pos
+#print axioms RecurrenceAmosFH.series_ratio_termwise_upper
+#print axioms RecurrenceAmosFH.zone_upper_init_uniform
+#print axioms RecurrenceAmosFH.series_k_cancellation_and_lower_bound
+#print axioms RecurrenceAmosFH.zone_lower_init_uniform
+#print axioms RecurrenceAmosFH.quantitative_unit_step_bounds
+#print axioms RecurrenceAmosFH.quantitative_turan_bounds
+#print axioms RecurrenceAmosFH.turan_quadratic_consequence
+#print axioms RecurrenceAmosFH.rho_deriv_eq_rho_mul_step
+#print axioms RecurrenceAmosFH.antiderivative_exact_deriv
+#print axioms RecurrenceAmosFH.grid_telescoping_step_bounds
+#print axioms RecurrenceAmosFH.casimir_sum_exact
+#print axioms RecurrenceAmosFH.oN_casimir_scaling_identity
+#print axioms RecurrenceAmosFH.fh_u1_quantitative_gap_deriv
+#print axioms RecurrenceAmosFH.fh_su2_quantitative_gap_deriv
+#print axioms RecurrenceAmosFH.fh_oN_spin_chain_quantitative
+#print axioms RecurrenceAmosFH.langevin_o3_half_integer_lock
+#print axioms RecurrenceAmosFH.pythagorean_witness_nu0
+#print axioms RecurrenceAmosFH.pythagorean_witness_nu_half

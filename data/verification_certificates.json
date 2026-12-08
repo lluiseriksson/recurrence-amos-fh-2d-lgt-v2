@@ -1,0 +1,248 @@
+{
+  "record_id": "ARR-2026-5PXDYNR2ER89HTQG",
+  "version": "v2",
+  "suite_1_symbolic_identities": {
+    "identities_verified": 9,
+    "status": "PASS"
+  },
+  "suite_2_pythagorean_witnesses": {
+    "nu0_x2": {
+      "Lstar": "2/3",
+      "step_hi": "1/3",
+      "turan_lo": "1/6",
+      "rho0_dec": "0.6977746580",
+      "step_dec": "0.2353527688"
+    },
+    "nu0_x1_2": {
+      "Ustar": "1/3",
+      "step_lo": "2/3",
+      "turan_hi": "4/3",
+      "rho0_dec": "0.2424996126",
+      "step_dec": "1.8812183157"
+    },
+    "nu1_2_x3_2": {
+      "Lstar": "3/7",
+      "step_hi": "4/7",
+      "turan_lo": "2/21",
+      "rho_dec": "0.4381247263",
+      "step_dec": "0.5109970038"
+    },
+    "nu1_2_x7_4": {
+      "Ustar": "7/13",
+      "step_lo": "16/91",
+      "turan_hi": "36/91",
+      "rho_dec": "0.4908467471",
+      "step_dec": "0.4035918769"
+    },
+    "status": "PASS"
+  },
+  "suite_3_rational_grid_audit": {
+    "grid_points_verified": 90,
+    "sample_table": [
+      {
+        "nu": "0",
+        "x": "1/2",
+        "step_lo": "0.66666667",
+        "step_exact": "1.88121832",
+        "step_hi": "1.92202459",
+        "tur_lo": "0.07797541",
+        "tur_exact": "0.11878168",
+        "tur_hi": "1.33333333"
+      },
+      {
+        "nu": "0",
+        "x": "2",
+        "step_lo": "0.09330275",
+        "step_exact": "0.23535277",
+        "step_hi": "0.33333333",
+        "tur_lo": "0.16666667",
+        "tur_exact": "0.26464723",
+        "tur_hi": "0.40669725"
+      },
+      {
+        "nu": "0",
+        "x": "16",
+        "step_lo": "0.00189125",
+        "step_exact": "0.00208709",
+        "step_hi": "0.00754368",
+        "tur_lo": "0.05495632",
+        "tur_exact": "0.06041291",
+        "tur_hi": "0.06060875"
+      },
+      {
+        "nu": "1/2",
+        "x": "3/2",
+        "step_lo": "0.21775442",
+        "step_exact": "0.51099700",
+        "step_hi": "0.57142857",
+        "tur_lo": "0.09523810",
+        "tur_exact": "0.15566966",
+        "tur_hi": "0.44891224"
+      },
+      {
+        "nu": "1/2",
+        "x": "16",
+        "step_lo": "0.00366303",
+        "step_exact": "0.00416667",
+        "step_hi": "0.01094921",
+        "tur_lo": "0.05155079",
+        "tur_exact": "0.05833333",
+        "tur_hi": "0.05883697"
+      },
+      {
+        "nu": "1",
+        "x": "2",
+        "step_lo": "0.17507484",
+        "step_exact": "0.37566195",
+        "step_hi": "0.42539053",
+        "tur_lo": "0.07460947",
+        "tur_exact": "0.12433805",
+        "tur_hi": "0.32492516"
+      },
+      {
+        "nu": "1",
+        "x": "16",
+        "step_lo": "0.00532164",
+        "step_exact": "0.00623136",
+        "step_hi": "0.01412898",
+        "tur_lo": "0.04837102",
+        "tur_exact": "0.05626864",
+        "tur_hi": "0.05717836"
+      },
+      {
+        "nu": "2",
+        "x": "4",
+        "step_lo": "0.08361274",
+        "step_exact": "0.15473311",
+        "step_hi": "0.19193679",
+        "tur_lo": "0.05806321",
+        "tur_exact": "0.09526689",
+        "tur_hi": "0.16638726"
+      }
+    ],
+    "status": "PASS"
+  },
+  "suite_4_langevin_exact_rational": {
+    "langevin_points": [
+      {
+        "x": "1/2",
+        "langevin_dec": "0.1639534137"
+      },
+      {
+        "x": "1",
+        "langevin_dec": "0.3130352855"
+      },
+      {
+        "x": "3/2",
+        "langevin_dec": "0.4381247263"
+      },
+      {
+        "x": "7/4",
+        "langevin_dec": "0.4908467471"
+      },
+      {
+        "x": "4",
+        "langevin_dec": "0.7506711504"
+      },
+      {
+        "x": "8",
+        "langevin_dec": "0.8750002251"
+      }
+    ],
+    "status": "PASS"
+  },
+  "suite_5_lgt_feynman_hellmann_models": {
+    "models": [
+      "2D U(1) Wilson LGT",
+      "2D SU(2) Wilson LGT",
+      "1D O(3) Heisenberg"
+    ],
+    "rows": [
+      {
+        "beta": "1/2",
+        "u1_lo": "0.66666667",
+        "u1_exact": "1.88121832",
+        "u1_hi": "1.92202459",
+        "su2_lo": "0.81533937",
+        "su2_exact": "1.84622479",
+        "su2_hi": "1.90813185",
+        "o3_lo": "0.80000000",
+        "o3_exact": "1.93534014",
+        "o3_hi": "1.95978981",
+        "u1_casimir_ratio": "0.940609",
+        "su2_casimir_ratio": "0.615408",
+        "o3_casimir_ratio": "0.483835"
+      },
+      {
+        "beta": "1",
+        "u1_lo": "0.27429189",
+        "u1_exact": "0.79380376",
+        "u1_hi": "0.86851709",
+        "su2_lo": "0.35014969",
+        "su2_exact": "0.75132389",
+        "su2_hi": "0.85078106",
+        "o3_lo": "0.36602540",
+        "o3_exact": "0.88149276",
+        "o3_hi": "0.92705098",
+        "u1_casimir_ratio": "1.587608",
+        "su2_casimir_ratio": "1.001765",
+        "o3_casimir_ratio": "0.881493"
+      },
+      {
+        "beta": "2",
+        "u1_lo": "0.09330275",
+        "u1_exact": "0.23535277",
+        "u1_hi": "0.33333333",
+        "su2_lo": "0.12617559",
+        "su2_exact": "0.22320082",
+        "su2_hi": "0.32169906",
+        "o3_lo": "0.14494897",
+        "o3_exact": "0.32379193",
+        "o3_hi": "0.39180581",
+        "u1_casimir_ratio": "1.882822",
+        "su2_casimir_ratio": "1.190404",
+        "o3_casimir_ratio": "1.295168"
+      },
+      {
+        "beta": "4",
+        "u1_lo": "0.02721725",
+        "u1_exact": "0.04452466",
+        "u1_hi": "0.10477783",
+        "su2_lo": "0.03853648",
+        "su2_exact": "0.05276018",
+        "su2_hi": "0.10119893",
+        "o3_lo": "0.04768589",
+        "o3_exact": "0.08147009",
+        "o3_hi": "0.13705800",
+        "u1_casimir_ratio": "1.424789",
+        "su2_casimir_ratio": "1.125551",
+        "o3_casimir_ratio": "1.303521"
+      },
+      {
+        "beta": "16",
+        "u1_lo": "0.00189125",
+        "u1_exact": "0.00208709",
+        "u1_hi": "0.00754368",
+        "su2_lo": "0.00279363",
+        "su2_exact": "0.00302216",
+        "su2_hi": "0.00744103",
+        "o3_lo": "0.00366303",
+        "o3_exact": "0.00416667",
+        "o3_hi": "0.01094921",
+        "u1_casimir_ratio": "1.068590",
+        "su2_casimir_ratio": "1.031564",
+        "o3_casimir_ratio": "1.066667"
+      }
+    ],
+    "status": "PASS"
+  },
+  "suite_6_haar_character_identities": {
+    "haar_taylor_moments_verified": 36,
+    "groups": [
+      "U(1)",
+      "SU(2)",
+      "O(3)"
+    ],
+    "status": "PASS"
+  }
+}

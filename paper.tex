@@ -1,0 +1,579 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=2.55cm,right=2.35cm,top=2.4cm,bottom=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{listings}
+\emergencystretch=2.5em
+
+\newcommand{\leanid}[1]{{\small\nolinkurl{#1}}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Exact Recurrence-Amos Calibration, Quantitative Unit-Step Order-Monotonicity of (log I_nu)', and Two-Sided Feynman-Hellmann Coupling Bounds for Two-Dimensional Lattice Gauge Theories},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator{\Tr}{Tr}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{black!3}
+}
+
+\title{\textbf{Exact Recurrence--Amos Calibration, Quantitative Unit-Step Order-Monotonicity of $(\log I_\nu)'$, and Two-Sided Feynman--Hellmann Coupling Bounds for Two-Dimensional Lattice Gauge Theories}}
+
+\author{Lluis Eriksson\\[4pt]
+\small Independent Researcher, {\"O}stersund, Sweden\\
+\small \texttt{editor@airr.science}\\[2pt]
+\small Canonical Record: \url{https://airr.science/papers/ARR-2026-5PXDYNR2ER89HTQG/} (Version 2)}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $I_\nu$ denote the modified Bessel function of the first kind of real order $\nu \ge 0$, let $\rho_\nu(x) := I_{\nu+1}(x)/I_\nu(x) \in (0,1)$ for $x > 0$, and let $L_\nu(x) := (\log I_\nu)'(x) = I'_\nu(x)/I_\nu(x)$. Building on Version~1 of \texttt{ARR-2026-5PXDYNR2ER89HTQG}, we develop a self-contained real-order theory connecting generalized Amos--Segura calibration, a complete classification of the one-parameter Riccati barrier family $B_{a,\beta}(x) := x/(a + \sqrt{\beta^2 + x^2})$ at $a = \nu + \tfrac{1}{2}$, and explicit two-sided Feynman--Hellmann coupling-decay bounds for exactly soluble lattice models. Specifically, we prove five main results:
+(i)~\emph{Exact calibration and quantitative factorization:} writing $\Phi(t) := t^{-1}-t$, both the unit-step logarithmic-derivative increment $\Delta_{\mathrm{step}}(\nu,x) := L_{\nu+1}(x) - L_\nu(x) = \tfrac{1}{x} - (\rho_\nu - \rho_{\nu+1})$ and the Tur\'an difference $\Delta_{\mathrm{Tur}}(\nu,x) := \rho_\nu(x) - \rho_{\nu+1}(x)$ factor strictly as $(U_\nu - \rho_\nu)(1 + (\rho_\nu U_\nu)^{-1})$ and $(\rho_\nu - V_\nu)(1 + (\rho_\nu V_\nu)^{-1})$, giving the exact equivalence $0 < \rho_\nu - \rho_{\nu+1} < 1/x \iff V_\nu < \rho_\nu < U_\nu$;
+(ii)~\emph{Complete Riccati barrier trichotomy:} the Riccati defect $D_{a,\beta}(x) = (\beta^2 - S(\beta^2 - a^2 - a))/(S(a+S)^2)$ ($S = \sqrt{\beta^2 + x^2}$) is strictly positive on $(0,\infty)$ iff $\beta^2 \le a(a+1)$, strictly negative on $(0,\infty)$ iff $\beta \ge a+1$, and changes sign once inside $(\sqrt{a(a+1)}, a+1)$; paired with a zero-tail-estimate termwise power-series initialization valid uniformly on $0 < x \le 1$ for all real $\nu \ge 0$, this establishes the strict five-term chain $V_\nu < L_\nu^* < \rho_\nu < U_\nu^* < U_\nu$ with $U_\nu^* = B_{a,\sqrt{a(a+1)}}$ and $L_\nu^* = B_{a,a+1}$;
+(iii)~\emph{Generalized calibration and quantitative two-sided unit-step and Tur\'an bounds:} $\Phi(B_{a,\beta}) - \frac{2a}{x} = \frac{\beta^2-a^2}{x(a+S)}$ immediately yields
+\[
+  \frac{\nu+\tfrac{1}{2}}{x\bigl(\nu+\tfrac{1}{2} + S_\nu^+\bigr)} < (\log I_{\nu+1})'(x) - (\log I_\nu)'(x) < \frac{2(\nu+1)}{x\bigl(\nu+\tfrac{1}{2} + S_\nu^-\bigr)} < \frac{1}{x},
+\]
+with exact weak-coupling asymptotic constant $(2\nu+1)/(2x^2)$ and exact strong-coupling constant $1/x$, while simultaneously proving a self-contained positive lower bound $x/((a+S_\nu^-)(a+1+S_\nu^-)) < \rho_\nu - \rho_{\nu+1} < S_\nu^+/(x(a+S_\nu^+))$ that eliminates Version~1's external Tur\'an import;
+(iv)~\emph{Exact antiderivative and half-integer Langevin lock:} we establish the elementary closed-form antiderivative $H_{a,\beta}(x)$ of $(\beta^2-a^2)/(x(a+S))$ and verify the non-integer order $\nu = \tfrac{1}{2}$ ($\rho_{1/2}(x) = \coth x - 1/x$) both analytically and via exact rational Pythagorean witnesses;
+(v)~\emph{Unified Feynman--Hellmann bounds and Casimir scaling:} for 2D $U(1)$ and $SU(2)$ Wilson lattice gauge theories and 1D $O(N)$ classical spin chains ($N \ge 2$, including half-integer $O(3)$ Heisenberg), every character-sector mass gap $m_{r,r'}(\beta)$ satisfies explicit two-sided decay-rate bounds with universal weak-coupling Casimir limit $\beta^2(-m'_{r,r'}(\beta)) \to \tfrac{\kappa}{2}(C_2(r') - C_2(r))$.
+All 32 algebraic, Riccati-trichotomy, finite-partial-sum, quantitative-bound, telescoping, Feynman--Hellmann, and Pythagorean-witness theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, 0 \texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-float exact rational Python/SymPy suite (6 suites, 90 rational-interval grid points, 36 exact Haar moments, 8/8 \texttt{pytest -W error}).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The modified Bessel function of the first kind of real order $\nu \ge 0$,
+\begin{equation}\label{eq:bessel-def}
+  I_\nu(x) := \sum_{k=0}^\infty \frac{(x/2)^{\nu + 2k}}{k!\,\Gamma(\nu + k + 1)}, \qquad x > 0,
+\end{equation}
+and its consecutive-order ratio $\rho_\nu(x) := I_{\nu+1}(x)/I_\nu(x) \in (0,1)$ govern transfer-matrix spectra, correlation lengths, and directional statistics across probability and mathematical physics~\cite{Amos1974,Nasell1978,Segura2011,HornikGrun2013,RuizAntolinSegura2016,Segura2023}. This paper studies the order-shift behaviour of the logarithmic derivative
+\[
+  L_\nu(x) := \frac{\partial}{\partial x}\log I_\nu(x) = \frac{I'_\nu(x)}{I_\nu(x)},
+\]
+specifically the unit-step increment $\Delta_{\mathrm{step}}(\nu, x) := L_{\nu+1}(x) - L_\nu(x)$ and its complementary Tur\'an difference $\Delta_{\mathrm{Tur}}(\nu, x) := \rho_\nu(x) - \rho_{\nu+1}(x)$, together with their exact Feynman--Hellmann consequences in soluble two-dimensional lattice gauge theories and one-dimensional classical $O(N)$ spin chains~\cite{Migdal1975,GrossWitten1980,DrouffeZuber1983,MontvayMunster1994,Stanley1969}.
+
+\subsection{Scope, Prior Literature, and Relationship to Companion Records}\label{sec:scope}
+
+\begin{remark}[Continuous order vs.\ unit-step grids]\label{rem:freitas}
+The stronger statement that $\nu \mapsto I'_\nu(x)/I_\nu(x)$ is strictly increasing in the \emph{continuous} order $\nu \in [0,\infty)$ is Lemma~10 of Freitas and Laugesen~\cite{FreitasLaugesen2018}, proved via the Mittag--Leffler expansion $x I'_\nu(x)/I_\nu(x) = \nu + 2\sum_{m\ge 1} x^2/(x^2 + j_{\nu,m}^2)$ and the strict increase of Bessel zeros $j_{\nu,m}$ in $\nu$. Nothing in the present paper claims an elementary proof for fractional steps $0 < \nu - \mu < 1$: as noted already in Version~1, the fractional inequality $\rho_\mu - \rho_\nu < (\nu - \mu)/x$ is saturated at leading order $O(x^{-1})$, so splitting across first-order algebraic bounds overshoots by $1/(2x)$. Along every unit-spaced grid $\nu_0 + \N$ ($\nu_0 \ge 0$)—which is precisely the domain of integer orders ($U(1)$, $SU(2)$) and half-integer orders ($O(3)$ Heisenberg, odd-$N$ $O(N)$ spin chains)—our recurrence--Riccati method operates without Bessel zeros, integral representations of $I_\nu$, or Sturm comparison theory, and delivers \emph{sharp, two-sided, quantitative} bounds.
+\end{remark}
+
+\begin{remark}[Relationship to Version~1 and companion AIRR.SCIENCE records]\label{rem:v2-advances}
+Version~1 of \texttt{ARR-2026-5PXDYNR2ER89HTQG} established only the qualitative right-hand inequality $\rho_\nu - \rho_{\nu+1} < 1/x$ by importing both the classical Amos upper bound $\rho_\nu < U_\nu$ and Baricz's Tur\'an inequality $\rho_\nu > \rho_{\nu+1}$~\cite{Baricz2013}, verified 3 Mathlib-dependent algebraic lemmas in Lean~4, used floating-point \texttt{mpmath} checks, and stated only the qualitative sign $m'_{r,r'}(\beta) < 0$ for 2D $U(1)$ and $SU(2)$.
+
+Two companion AIRR.SCIENCE records address orthogonal problems: \cite{ErikssonAmosDual2026} (\leanid{ARR-2026-17K7KRR6NH9ZVAEJ}) proves the \emph{first-order} integer-order strip $2n+1 < \psi_n(x) < 2n+2$ ($V_n < \rho_n < U_n$, $n \in \N$) via a dual $\psi$-barrier directly from the factorial power series; \cite{ErikssonRealOrderAmos2026} (\leanid{ARR-2026-3AJ7W5BS3N9VR8KM}) formalizes the one-sided classical bound $\rho_\nu < U_\nu$ at real order in Lean/Mathlib. The present Version~2 upgrade is completely self-contained and delivers distinct, sharper real-order and mathematical-physics results:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item Exact positive-multiplier factorizations of \emph{both} $\Delta_{\mathrm{step}}$ and $\Delta_{\mathrm{Tur}}$ and their exact equivalence with $V_\nu < \rho_\nu < U_\nu$ (Theorem~\ref{thm:calib}).
+  \item A complete \emph{iff} trichotomy of the one-parameter Riccati barrier family $B_{a,\beta}(x) = x/(a + \sqrt{\beta^2+x^2})$ at $a = \nu + \tfrac{1}{2}$, identifying $\beta_+ = \sqrt{a(a+1)}$ and $\beta_- = a+1$ as the exact optimal global barriers, paired with a zero-tail-estimate termwise power-series initialization on $0 < x \le 1$ valid for \emph{all real} $\nu \ge 0$, proving the strict five-term chain $V_\nu < L_\nu^* < \rho_\nu < U_\nu^* < U_\nu$ (Theorems~\ref{thm:trichotomy}--\ref{thm:init}).
+  \item A generalized calibration identity producing explicit, asymptotically exact two-sided bounds on \emph{both} $L_{\nu+1}-L_\nu$ and $\rho_\nu - \rho_{\nu+1}$—eliminating the external Baricz import—plus an exact closed-form antiderivative $H_{a,\beta}(x)$ (Theorem~\ref{thm:quant}).
+  \item Unified Gegenbauer--Haar transfer-eigenvalue analysis covering 2D $U(1)$ Wilson LGT, 2D $SU(2)$ Wilson LGT, and 1D $O(N)$ classical spin chains ($N \ge 2$, with a non-integer $\nu = \tfrac{1}{2}$ Langevin lock for $O(3)$), yielding two-sided quantitative decay-rate envelopes and universal weak-coupling Casimir scaling (Theorem~\ref{thm:lgt}).
+  \item A standalone zero-Mathlib Lean~4.36.0 formalization (32 audited theorems, 0 \texttt{sorry}, 0 warnings, 0 \texttt{native\_decide}) and an AST-audited zero-float exact rational Python/SymPy verification suite (6 suites, 90 grid points, 36 exact Haar moments, 8/8 \texttt{pytest}).
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Physical scope]\label{rem:4d}
+Theorem~\ref{thm:lgt} concerns exclusively the exactly soluble two-dimensional Wilson lattice gauge theories ($U(1)$, $SU(2)$) and one-dimensional classical $O(N)$ spin chains, where the transfer operator is diagonal in a $\beta$-independent character or spherical-harmonic basis. No claim is made regarding mass-gap coupling monotonicity in four-dimensional Yang--Mills theory.
+\end{remark}
+
+\section{Exact Calibration and Quantitative Bidirectional Equivalence}\label{sec:calib}
+
+Throughout, $x > 0$ and $\nu \ge 0$ is real; we abbreviate $a := \nu + \tfrac{1}{2} \ge \tfrac{1}{2}$ and $\Phi(t) := t^{-1} - t$ for $t > 0$. Recall the classical Bessel identities~\cite{DLMF} (derived directly from~\eqref{eq:bessel-def} via termwise differentiation and index shifting, valid for all real $\nu \ge 0$):
+\begin{align}
+  I_{\nu-1}(x) - I_{\nu+1}(x) &= \frac{2\nu}{x} I_\nu(x), \label{eq:rec}\\
+  I'_\nu(x) &= \frac{1}{2}\bigl(I_{\nu-1}(x) + I_{\nu+1}(x)\bigr), \label{eq:deriv}
+\end{align}
+where $I_{-1}(x) = I_1(x)$ for $\nu = 0$. Dividing~\eqref{eq:deriv} by $I_\nu(x) > 0$ and substituting $I_{\nu-1}/I_\nu = \rho_\nu + 2\nu/x$ yields the closed form
+\begin{equation}\label{eq:logderiv}
+  L_\nu(x) = \frac{I'_\nu(x)}{I_\nu(x)} = \rho_\nu(x) + \frac{\nu}{x},
+\end{equation}
+and applying~\eqref{eq:rec} at order $\nu + 1$ gives the ratio recurrence $\rho_{\nu+1}(x) = \rho_\nu(x)^{-1} - 2(\nu+1)/x$.
+
+\begin{definition}[Two-parameter Amos--Segura algebraic family]\label{def:family}
+For $a > 0$, $\beta > 0$, and $x > 0$, set $S_{a,\beta}(x) := \sqrt{\beta^2 + x^2}$ and
+\[
+  B_{a,\beta}(x) := \frac{x}{a + \sqrt{\beta^2 + x^2}}.
+\]
+For $a = \nu + \tfrac{1}{2}$, we single out four canonical members:
+\begin{align*}
+  U_\nu(x) &:= B_{a, a}(x) = \frac{x}{(\nu+\tfrac{1}{2}) + \sqrt{(\nu+\tfrac{1}{2})^2 + x^2}},\\
+  U_\nu^*(x) &:= B_{a, \sqrt{a(a+1)}}(x) = \frac{x}{(\nu+\tfrac{1}{2}) + \sqrt{(\nu+\tfrac{1}{2})(\nu+\tfrac{3}{2}) + x^2}},\\
+  L_\nu^*(x) &:= B_{a, a+1}(x) = \frac{x}{(\nu+\tfrac{1}{2}) + \sqrt{(\nu+\tfrac{3}{2})^2 + x^2}},\\
+  V_\nu(x) &:= B_{a+\frac{1}{2}, a+\frac{1}{2}}(x) = \frac{x}{(\nu+1) + \sqrt{(\nu+1)^2 + x^2}}.
+\end{align*}
+We write $S_\nu^+(x) := \sqrt{a(a+1) + x^2}$ and $S_\nu^-(x) := \sqrt{(a+1)^2 + x^2}$.
+\end{definition}
+
+\begin{lemma}[Generalized two-parameter calibration]\label{lem:gen-calib}
+For every $a, \beta, x > 0$ and $S = \sqrt{\beta^2 + x^2}$,
+\begin{equation}\label{eq:gen-calib}
+  \Phi\bigl(B_{a,\beta}(x)\bigr) = \frac{1}{B_{a,\beta}(x)} - B_{a,\beta}(x) = \frac{2a}{x} + \frac{\beta^2 - a^2}{x\,(a + S)}.
+\end{equation}
+In particular, at $\beta = a$ we recover the exact calibration $\Phi(U_\nu(x)) = (2\nu+1)/x$, and at $a \mapsto \nu+1$, $\beta = \nu+1$ we obtain $\Phi(V_\nu(x)) = 2(\nu+1)/x$. Furthermore, for all $t, u > 0$,
+\begin{equation}\label{eq:phi-fac}
+  \Phi(t) - \Phi(u) = (u - t)\left(1 + \frac{1}{t u}\right), \qquad\text{so }\; \Phi(t) > \Phi(u) \iff t < u.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $S^2 - a^2 = x^2 + (\beta^2 - a^2)$, rationalizing $B_{a,\beta}(x) = x/(a+S)$ yields
+\[
+  \Phi(B_{a,\beta}) - \frac{2a}{x} = \frac{a+S}{x} - \frac{x}{a+S} - \frac{2a}{x}
+  = \frac{(S-a)(S+a) - x^2}{x(a+S)} = \frac{S^2 - a^2 - x^2}{x(a+S)} = \frac{\beta^2 - a^2}{x(a+S)}.
+\]
+Identity~\eqref{eq:phi-fac} is direct algebra: $(t^{-1}-t)-(u^{-1}-u) = (u-t) + (u-t)/(tu) = (u-t)(1+(tu)^{-1})$, whose multiplier $1 + (tu)^{-1}$ is strictly positive on $(0,\infty)^2$. (Lean~4: \leanid{amos_calibration_exact}, \leanid{phi_difference_factorization}, \leanid{phi_strict_antitone_iff}, \leanid{generalized_calibration_exact}.)
+\end{proof}
+
+\begin{theorem}[Exact quantitative factorization and bidirectional equivalence]\label{thm:calib}
+For every real $\nu \ge 0$ and $x > 0$, the unit-step increment $\Delta_{\mathrm{step}}(\nu,x) := L_{\nu+1}(x) - L_\nu(x)$ and the Tur\'an difference $\Delta_{\mathrm{Tur}}(\nu,x) := \rho_\nu(x) - \rho_{\nu+1}(x)$ satisfy the exact partition and dual factorizations
+\begin{align}
+  \Delta_{\mathrm{Tur}}(\nu,x) + \Delta_{\mathrm{step}}(\nu,x) &= \frac{1}{x}, \label{eq:partition}\\
+  \Delta_{\mathrm{step}}(\nu,x) &= \Phi(\rho_\nu(x)) - \Phi(U_\nu(x)) = \bigl(U_\nu(x) - \rho_\nu(x)\bigr)\left(1 + \frac{1}{\rho_\nu(x)\,U_\nu(x)}\right), \label{eq:step-fac}\\
+  \Delta_{\mathrm{Tur}}(\nu,x) &= \Phi(V_\nu(x)) - \Phi(\rho_\nu(x)) = \bigl(\rho_\nu(x) - V_\nu(x)\bigr)\left(1 + \frac{1}{\rho_\nu(x)\,V_\nu(x)}\right). \label{eq:tur-fac}
+\end{align}
+Consequently, the two-sided unit-step / Tur\'an inequality is \emph{logically equivalent} to the classical Amos sandwich:
+\begin{equation}\label{eq:equiv}
+  0 < \rho_\nu(x) - \rho_{\nu+1}(x) < \frac{1}{x} \;\Longleftrightarrow\; V_\nu(x) < \rho_\nu(x) < U_\nu(x).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:logderiv}, $L_{\nu+1} - L_\nu = (\rho_{\nu+1} + (\nu+1)/x) - (\rho_\nu + \nu/x) = 1/x - (\rho_\nu - \rho_{\nu+1})$, giving~\eqref{eq:partition}. Substituting $\rho_{\nu+1} = \rho_\nu^{-1} - 2(\nu+1)/x$ gives $\Delta_{\mathrm{step}} = \Phi(\rho_\nu) - (2\nu+1)/x = \Phi(\rho_\nu) - \Phi(U_\nu)$ and $\Delta_{\mathrm{Tur}} = 2(\nu+1)/x - \Phi(\rho_\nu) = \Phi(V_\nu) - \Phi(\rho_\nu)$. Applying~\eqref{eq:phi-fac} yields~\eqref{eq:step-fac}, \eqref{eq:tur-fac}, and~\eqref{eq:equiv}. (Lean~4: \leanid{logderiv_and_step_factorization}, \leanid{unit_step_and_turan_iff_sandwich}.)
+\end{proof}
+
+\section{Complete Riccati Barrier Trichotomy and Zero-Tail Real-Order Initialization}\label{sec:riccati}
+
+Differentiating $\rho_\nu(x) = I_{\nu+1}(x)/I_\nu(x)$ via~\eqref{eq:logderiv} and $\rho_{\nu+1} = \rho_\nu^{-1} - 2(\nu+1)/x$ yields the classical Riccati differential equation~\cite{Amos1974,Segura2011} (valid for all real $\nu \ge 0$ and $x > 0$):
+\begin{equation}\label{eq:riccati}
+  \rho'_\nu(x) = \rho_\nu(x)\bigl(L_{\nu+1}(x) - L_\nu(x)\bigr) = \rho_\nu(x)\left(\Phi(\rho_\nu(x)) - \frac{2a}{x}\right) = 1 - \frac{2a}{x}\rho_\nu(x) - \rho_\nu(x)^2,
+\end{equation}
+where $a = \nu + \tfrac{1}{2}$. Notice the immediate structural corollary of~\eqref{eq:riccati}: unit-step order-monotonicity $L_{\nu+1}(x) > L_\nu(x)$ is \emph{identical} to strict $x$-monotonicity $\rho'_\nu(x) > 0$.
+
+\begin{theorem}[Complete Riccati barrier trichotomy]\label{thm:trichotomy}
+Let $a > 0$, $\beta > 0$, $x > 0$, $S = \sqrt{\beta^2 + x^2}$, and $B_{a,\beta}(x) = x/(a + S)$. Define the Riccati defect
+\[
+  D_{a,\beta}(x) := B'_{a,\beta}(x) - \left(1 - \frac{2a}{x} B_{a,\beta}(x) - B_{a,\beta}(x)^2\right).
+\]
+Then $D_{a,\beta}(x)$ obeys the exact algebraic identity
+\begin{equation}\label{eq:defect}
+  D_{a,\beta}(x) = \frac{\beta^2 - S\,(\beta^2 - a^2 - a)}{S\,(a + S)^2},
+\end{equation}
+and satisfies the following complete classification over $(0,\infty)$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
+  \item \textbf{Global strict upper barriers:} $D_{a,\beta}(x) > 0$ for all $x > 0$ if and only if $\beta^2 \le a(a+1)$. The sharpest member is $\beta_+ = \sqrt{a(a+1)}$ (i.e.\ $U_\nu^*$), with exact defect $D_{a,\beta_+}(x) = \frac{a(a+1)}{S_\nu^+(a + S_\nu^+)^2} > 0$.
+  \item \textbf{Global strict lower barriers:} $D_{a,\beta}(x) < 0$ for all $x > 0$ if and only if $\beta \ge a + 1$. The sharpest member is $\beta_- = a + 1$ (i.e.\ $L_\nu^*$), with exact defect $D_{a,\beta_-}(x) = \frac{(a+1)(a+1 - S_\nu^-)}{S_\nu^-(a + S_\nu^-)^2} < 0$.
+  \item \textbf{Intermediate sign-change window:} for $\sqrt{a(a+1)} < \beta < a + 1$, $D_{a,\beta}(x)$ changes sign exactly once on $(0,\infty)$, from positive to negative at $S_{\mathrm{crit}} = \beta^2/(\beta^2 - a^2 - a) > \beta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $S' = x/S$ and $x^2 = S^2 - \beta^2$, we compute
+\[
+  B'_{a,\beta}(x) = \frac{1}{a+S} - \frac{x^2}{S(a+S)^2} = \frac{S(a+S) - (S^2-\beta^2)}{S(a+S)^2} = \frac{aS + \beta^2}{S(a+S)^2},
+\]
+and
+\[
+  1 - \frac{2a}{x}B_{a,\beta} - B_{a,\beta}^2 = \frac{(a+S)^2 - 2a(a+S) - (S^2 - \beta^2)}{(a+S)^2} = \frac{\beta^2 - a^2}{(a+S)^2}.
+\]
+Subtracting gives $D_{a,\beta}(x) = \bigl((aS + \beta^2) - S(\beta^2 - a^2)\bigr)/(S(a+S)^2) = (\beta^2 - S(\beta^2 - a^2 - a))/(S(a+S)^2)$, which is~\eqref{eq:defect}.
+
+For (i), if $\beta^2 \le a(a+1)$ then $\beta^2 - a^2 - a \le 0$, so the numerator is $\ge \beta^2 > 0$ for all $x > 0$; conversely, if $\beta^2 > a(a+1)$ then the numerator tends to $-\infty$ as $S \to \infty$.
+For (ii), since $S > \beta$ for all $x > 0$, if $\beta \ge a+1$ then $(\beta^2 - a^2 - a) - \beta = (\beta - (a+1))(\beta + a) \ge 0$, hence $\beta^2 - S(\beta^2 - a^2 - a) \le \beta(\beta - S) < 0$; conversely, as $x \to 0^+$ ($S \to \beta^+$), the numerator tends to $\beta(a+1-\beta)(a+\beta)$, which is strictly positive when $\beta < a+1$.
+For (iii), when $a(a+1) < \beta^2 < (a+1)^2$, both $c := \beta^2 - a^2 - a > 0$ and $\beta^2/c > \beta$ hold, so $S \mapsto \beta^2 - c S$ decreases strictly from $\beta(a+1-\beta)(a+\beta) > 0$ at $S = \beta$ to $-\infty$, crossing zero uniquely at $S_{\mathrm{crit}} = \beta^2/c$. (Lean~4: \leanid{riccati_defect_exact}, \leanid{riccati_defect_pos_optimal}, \leanid{riccati_defect_neg_optimal}, \leanid{riccati_defect_sign_change_window}, \leanid{riccati_crossing_contradiction}.)
+\end{proof}
+
+To close the Riccati barrier argument globally on $(0,\infty)$ for \emph{every real order} $\nu \ge 0$, we need only show $L_\nu^*(x) < \rho_\nu(x) < U_\nu^*(x)$ on some small-argument interval $(0, x_0]$. Remarkably, both initializations follow \emph{term-by-term without any geometric tail estimation}, on the $\nu$-uniform interval $0 < x \le 1$.
+
+\begin{theorem}[Zero-tail real-order initialization and strict five-term chain]\label{thm:init}
+For every real $\nu \ge 0$ and every $x > 0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
+  \item \textbf{Global elementary rational sandwich:}
+  \begin{equation}\label{eq:rat-sandwich}
+    \frac{x}{2(\nu+1) + \dfrac{x^2}{2(\nu+2)}} \;<\; \rho_\nu(x) \;<\; \frac{x}{2(\nu+1)}.
+  \end{equation}
+  \item \textbf{Uniform small-argument initialization:} $\rho_\nu(x) < U_\nu^*(x)$ holds directly for all $0 < x \le \sqrt{\nu + \tfrac{3}{2}}$ (in particular $0 < x \le 1$), and $L_\nu^*(x) < \rho_\nu(x)$ holds directly for all $0 < x \le \sqrt{2\nu + 4}$ (in particular $0 < x \le 2$).
+  \item \textbf{Global sharpened five-term chain:} for all real $\nu \ge 0$ and all $x > 0$,
+  \begin{equation}\label{eq:five-chain}
+    V_\nu(x) \;<\; L_\nu^*(x) \;<\; \rho_\nu(x) \;<\; U_\nu^*(x) \;<\; U_\nu(x).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $I_\nu(x) = \frac{(x/2)^\nu}{\Gamma(\nu+1)} A(\nu,x)$ and $I_{\nu+1}(x) = \frac{x}{2(\nu+1)} \frac{(x/2)^\nu}{\Gamma(\nu+1)} B(\nu,x)$, where
+\[
+  A(\nu,x) := \sum_{k=0}^\infty c_k, \qquad B(\nu,x) := \sum_{k=0}^\infty \frac{\nu+1}{\nu+k+1} c_k, \qquad c_k := \frac{(x/2)^{2k}}{k!\,(\nu+1)_k} > 0,
+\]
+so $\rho_\nu(x) = \frac{x}{2(\nu+1)} \frac{B(\nu,x)}{A(\nu,x)}$ and $c_k = \frac{x^2}{4k(\nu+k)} c_{k-1}$ for all $k \ge 1$.
+
+\emph{Proof of (i).} For every $k \ge 1$, $\frac{\nu+1}{\nu+k+1} < 1$, so the partial sums satisfy $B_N < A_N$ for every $N \ge 1$ and passing to the limit (preserving strictness via the $k=1$ gap) yields $B(\nu,x) < A(\nu,x)$, proving the right-hand side of~\eqref{eq:rat-sandwich}. For the left-hand side, compute the termwise difference and apply the recurrence $c_k = \frac{x^2}{4k(\nu+k)} c_{k-1}$: the factor $k$ \emph{cancels identically}! Setting $j = k - 1 \ge 0$ gives, for every finite $N \ge 1$,
+\begin{align*}
+  A_N - B_N &= \sum_{k=1}^N \frac{k}{\nu+k+1} c_k = \frac{x^2}{4} \sum_{j=0}^{N-1} \frac{1}{(\nu+j+1)(\nu+j+2)} c_j \\
+  &= \frac{x^2}{4(\nu+1)} \sum_{j=0}^{N-1} \frac{1}{\nu+j+2}\cdot \frac{\nu+1}{\nu+j+1} c_j \\
+  &\le \frac{x^2}{4(\nu+1)(\nu+2)} B_{N-1} < \frac{x^2}{4(\nu+1)(\nu+2)} B_N.
+\end{align*}
+Passing to the limit $N \to \infty$ (with strictness preserved by the $j=1$ term, where $\nu+3 > \nu+2$) gives $A/B < 1 + \frac{x^2}{4(\nu+1)(\nu+2)}$, hence $\rho_\nu(x)^{-1} = \frac{2(\nu+1)}{x}\frac{A}{B} < \frac{2(\nu+1)}{x} + \frac{x}{2(\nu+2)}$, which is the left-hand side of~\eqref{eq:rat-sandwich}. (Finite-$N$ inequalities machine-checked in Lean~4: \leanid{pochhammer_pos}, \leanid{series_ratio_termwise_upper}, \leanid{series_k_cancellation_and_lower_bound}.)
+
+\emph{Proof of (ii).} For $0 < x^2 \le \nu + \tfrac{3}{2} = a+1$, we have $(S_\nu^+)^2 = a(a+1) + x^2 \le (a+1)^2$, so $a + S_\nu^+ \le 2a+1 = 2(\nu+1)$, giving $\rho_\nu(x) < \frac{x}{2(\nu+1)} \le U_\nu^*(x)$. Similarly, for $0 < x^2 \le 2\nu+4 = (a+2)^2 - (a+1)^2$, we have $S_\nu^- \le a+2$, so $S_\nu^- + (a+1) \le 2a+3 = 2(\nu+2)$ and therefore
+\[
+  \frac{1}{L_\nu^*(x)} = \frac{2(\nu+1)}{x} + \frac{S_\nu^- - (a+1)}{x} = \frac{2(\nu+1)}{x} + \frac{x}{S_\nu^- + (a+1)} \ge \frac{2(\nu+1)}{x} + \frac{x}{2(\nu+2)} > \frac{1}{\rho_\nu(x)}.
+\]
+(Lean~4: \leanid{zone_upper_init_uniform}, \leanid{zone_lower_init_uniform}.)
+
+\emph{Proof of (iii).} To extend $L_\nu^* < \rho_\nu < U_\nu^*$ to all $x > 0$, suppose for contradiction that the set $E_+ := \{x > 0 : \rho_\nu(x) \ge U_\nu^*(x)\}$ is nonempty and set $c := \inf E_+$. By (ii), $c \ge \sqrt{\nu + \tfrac{3}{2}} > 0$; by continuity of $\rho_\nu$ and $U_\nu^*$, $\rho_\nu(c) = U_\nu^*(c)$ and $\rho_\nu(x) < U_\nu^*(x)$ for all $x \in (0, c)$. Hence $(U_\nu^* - \rho_\nu)'(c) \le 0$. Yet at the touch point $\rho_\nu(c) = U_\nu^*(c)$, equation~\eqref{eq:riccati} and Theorem~\ref{thm:trichotomy}(i) yield $(U_\nu^* - \rho_\nu)'(c) = D_{a,\beta_+}(c) = \frac{a(a+1)}{S_\nu^+(c)(a + S_\nu^+(c))^2} > 0$, a contradiction. The identical infimum argument on $E_- := \{x > 0 : \rho_\nu(x) \le L_\nu^*(x)\}$ using Theorem~\ref{thm:trichotomy}(ii) ($D_{a,\beta_-}(c) < 0$) rules out any crossing of $L_\nu^*$.
+
+Finally, $U_\nu^* < U_\nu$ holds since $a(a+1) > a^2$, while Lemma~\ref{lem:gen-calib} gives
+\begin{equation}\label{eq:phi-V-Ls}
+\begin{aligned}
+  \Phi(V_\nu(x)) - \Phi(L_\nu^*(x))
+  &= \frac{2a+1}{x} - \left(\frac{2a}{x} + \frac{2a+1}{x(a+S_\nu^-)}\right) \\
+  &= \frac{S_\nu^- - (a+1)}{x(a+S_\nu^-)}
+  = \frac{x}{(a+S_\nu^-)(a+1+S_\nu^-)} > 0,
+\end{aligned}
+\end{equation}
+which by~\eqref{eq:phi-fac} is equivalent to $V_\nu(x) < L_\nu^*(x)$. (Lean~4: \leanid{phi_gap_V_to_Lstar}, \leanid{five_term_chain_strict}, \leanid{riccati_crossing_contradiction}.)
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_riccati_trichotomy_and_sandwich.pdf}
+  \caption{(a) Complete 1-parameter Riccati defect trichotomy $D_{a,\beta}(x)$ at $a = \nu + \tfrac{1}{2} = 1$ ($\nu = \tfrac{1}{2}$): $\beta = \sqrt{2}$ gives the sharpest strictly positive barrier $U^*_{1/2}$, $\beta = 2$ gives the sharpest strictly negative barrier $L^*_{1/2}$, and $\beta = 3/2 \in (\sqrt{2},2)$ crosses zero uniquely at $x_{\mathrm{crit}} = \sqrt{78.75} \approx 8.874$. (b) Exact normalized unit-step increment $x\,\Delta_{\mathrm{step}}(0,x)$ enclosed strictly between the Theorem~\ref{thm:quant} lower bound (exact as $x\to\infty$) and upper bound (exact as $x\to 0^+$).}
+  \label{fig:trichotomy}
+\end{figure}
+
+\section{Quantitative Unit-Step, Tur\'an, and Integrated Gap Bounds}\label{sec:quant}
+
+Inserting the sharpened sandwich $L_\nu^*(x) < \rho_\nu(x) < U_\nu^*(x)$ of Theorem~\ref{thm:init} into the generalized calibration identity~\eqref{eq:gen-calib} upgrades the qualitative bounds $0 < \rho_\nu - \rho_{\nu+1} < 1/x$ into sharp, asymptotically exact two-sided envelopes.
+
+\begin{theorem}[Quantitative two-sided unit-step, Tur\'an, and Riccati-derivative bounds]\label{thm:quant}
+For every real $\nu \ge 0$ and every $x > 0$, with $a = \nu + \tfrac{1}{2}$, $S_\nu^+ = \sqrt{a(a+1) + x^2}$, and $S_\nu^- = \sqrt{(a+1)^2 + x^2}$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
+  \item \textbf{Unit-step logarithmic-derivative increment:}
+  \begin{equation}\label{eq:quant-step}
+    \frac{\nu+\tfrac{1}{2}}{x\bigl(\nu+\tfrac{1}{2} + S_\nu^+\bigr)} \;<\; (\log I_{\nu+1})'(x) - (\log I_\nu)'(x) \;<\; \frac{2(\nu+1)}{x\bigl(\nu+\tfrac{1}{2} + S_\nu^-\bigr)} \;<\; \frac{1}{x}.
+  \end{equation}
+  The lower bound matches the exact weak-coupling asymptotic $\frac{2\nu+1}{2x^2}(1 + O(x^{-1}))$ as $x \to \infty$; the upper bound matches the exact strong-coupling asymptotic $\frac{1}{x}(1 + O(x^2))$ as $x \to 0^+$.
+  \item \textbf{Self-contained two-sided Tur\'an difference bound:}
+  \begin{equation}\label{eq:quant-turan}
+    0 \;<\; \frac{x}{\bigl(\nu+\tfrac{1}{2} + S_\nu^-\bigr)\bigl(\nu+\tfrac{3}{2} + S_\nu^-\bigr)} \;<\; \rho_\nu(x) - \rho_{\nu+1}(x) \;<\; \frac{S_\nu^+}{x\bigl(\nu+\tfrac{1}{2} + S_\nu^+\bigr)} \;<\; \frac{1}{x}.
+  \end{equation}
+  Both outer bounds are asymptotically exact $\sim 1/x$ as $x \to \infty$, and the left inequality unconditionally implies the strict Tur\'an inequality $I_{\nu+1}(x)^2 > I_\nu(x) I_{\nu+2}(x)$ without any external import.
+  \item \textbf{Strict $x$-monotonicity of $\rho_\nu$:} $\rho'_\nu(x) = \rho_\nu(x)\,\Delta_{\mathrm{step}}(\nu,x) > 0$, bounded two-sidedly by multiplying~\eqref{eq:quant-step} by $\rho_\nu(x)$ (or by $L_\nu^*$ on the left and $U_\nu^*$ on the right).
+  \item \textbf{Exact closed-form antiderivative:} for any $\beta > a > 0$, the elementary function
+  \begin{equation}\label{eq:antideriv}
+    H_{a,\beta}(x) := \beta\log\!\bigl(\sqrt{\beta^2 + x^2} + \beta\bigr) - a\log\!\bigl(\sqrt{\beta^2 + x^2} + a\bigr) - (\beta - a)\log x
+  \end{equation}
+  satisfies $-H'_{a,\beta}(x) = \frac{\beta^2 - a^2}{x(a + \sqrt{\beta^2 + x^2})}$ and $\lim_{x\to\infty} H_{a,\beta}(x) = 0$. Consequently, for every $0 < x_1 < x_2$ and $m_{\nu,\nu+1}(x) := \log(I_\nu(x)/I_{\nu+1}(x))$,
+  \begin{equation}\label{eq:integ-bound}
+    H_{a,\beta_+}(x_1) - H_{a,\beta_+}(x_2) \;<\; m_{\nu,\nu+1}(x_1) - m_{\nu,\nu+1}(x_2) \;<\; H_{a,\beta_-}(x_1) - H_{a,\beta_-}(x_2),
+  \end{equation}
+  and taking $x_2 \to \infty$ (where $m_{\nu,\nu+1}(x_2) \to 0$) yields $H_{a,\beta_+}(x) < m_{\nu,\nu+1}(x) < H_{a,\beta_-}(x)$ alongside the sharper direct sandwich $-\log U_\nu^*(x) < m_{\nu,\nu+1}(x) < -\log L_\nu^*(x)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\Phi$ is strictly decreasing~\eqref{eq:phi-fac}, Theorem~\ref{thm:init}(iii) gives $\Phi(U_\nu^*) < \Phi(\rho_\nu) < \Phi(L_\nu^*)$. Subtracting $2a/x$ and applying Lemma~\ref{lem:gen-calib} with $\beta_+^2 - a^2 = a$ and $\beta_-^2 - a^2 = 2a + 1 = 2(\nu+1)$ directly produces~\eqref{eq:quant-step}. Subtracting~\eqref{eq:quant-step} from $1/x$ and simplifying via~\eqref{eq:phi-V-Ls} and $1/x - a/(x(a+S_\nu^+)) = S_\nu^+/(x(a+S_\nu^+))$ yields~\eqref{eq:quant-turan}; multiplying $\rho_\nu - \rho_{\nu+1} > 0$ by $I_\nu I_{\nu+1} > 0$ gives $I_{\nu+1}^2 > I_\nu I_{\nu+2}$. Part (iii) follows from~\eqref{eq:riccati}. For (iv), differentiating~\eqref{eq:antideriv} with $S' = x/S$ yields
+\[
+  -H'_{a,\beta}(x) = -\frac{\beta x}{S(S+\beta)} + \frac{ax}{S(S+a)} + \frac{\beta-a}{x} = \frac{\beta^2 - a^2}{x(a+S)},
+\]
+while writing $H_{a,\beta}(x) = \beta\log(\frac{S+\beta}{x}) - a\log(\frac{S+a}{x}) \to 0$ as $x \to \infty$ (since $(S+c)/x \to 1$) and integrating~\eqref{eq:quant-step} over $[x_1, x_2]$ gives~\eqref{eq:integ-bound}. (Lean~4: \leanid{quantitative_unit_step_bounds}, \leanid{quantitative_turan_bounds}, \leanid{turan_quadratic_consequence}, \leanid{rho_deriv_eq_rho_mul_step}, \leanid{antiderivative_exact_deriv}.)
+\end{proof}
+
+\subsection{Exact Non-Integer Langevin Lock and Pythagorean Rational Witnesses}\label{sec:pythag}
+
+At half-integer order $\nu = \tfrac{1}{2}$ ($a = 1$), the modified Bessel functions reduce to elementary hyperbolic functions:
+\[
+  I_{1/2}(x) = \sqrt{\frac{2}{\pi x}}\sinh x, \qquad I_{3/2}(x) = \sqrt{\frac{2}{\pi x}}\left(\cosh x - \frac{\sinh x}{x}\right), \qquad \rho_{1/2}(x) = \coth x - \frac{1}{x} =: \mathcal{L}(x),
+\]
+where $\mathcal{L}(x)$ is the classical Langevin function of the 1D $O(3)$ Heisenberg chain. Theorem~\ref{thm:quant} specializes without any integer-order restriction to
+\begin{equation}\label{eq:langevin-lock}
+  \frac{1}{x(1 + \sqrt{2 + x^2})} \;<\; (\log I_{3/2})'(x) - (\log I_{1/2})'(x) \;<\; \frac{3}{x(1 + \sqrt{4 + x^2})} \;<\; \frac{1}{x}.
+\end{equation}
+Moreover, at large $x$, $\mathcal{L}(x) = 1 - 1/x + O(e^{-2x})$, and the exact algebraic identity $\Phi(1 - 1/x) - 2/x = \frac{1}{x(x-1)}$ ($x > 1$) confirms $x^2 \Delta_{\mathrm{step}}(\tfrac{1}{2}, x) = \frac{x}{x-1} + O(e^{-2x}) \to 1$.
+
+Four exact rational Pythagorean points eliminate radicals completely and serve as zero-float regression locks in Lean~4 (\leanid{pythagorean_witness_nu0}, \leanid{pythagorean_witness_nu_half}) and Python (Table~\ref{tab:pythag}).
+
+\begin{table}[t]
+\centering
+\caption{Exact Pythagorean rational witnesses in $\Q$ (Lean~4 Theorems 31--32 and Python Suite~2) compared against 30-digit zero-float rational-interval evaluations of $\rho_\nu(x)$ and $\Delta_{\mathrm{step}}(\nu,x)$.}
+\label{tab:pythag}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$(\nu, x)$ & Radical & Exact bound on $\rho_\nu$ & Exact $\rho_\nu(x)$ & Exact step bound & Exact $\Delta_{\mathrm{step}}$ & Exact Tur\'an bound \\
+\midrule
+$(0, 2)$ & $S_- = 5/2$ & $L_0^* = 2/3$ & $0.6977746580$ & $\overline{\Delta}_{\mathrm{step}} = 1/3$ & $0.2353527688$ & $\underline{\Delta}_{\mathrm{Tur}} = 1/6$ \\
+$(0, 1/2)$ & $S_+ = 1$ & $U_0^* = 1/3$ & $0.2424996126$ & $\underline{\Delta}_{\mathrm{step}} = 2/3$ & $1.8812183157$ & $\overline{\Delta}_{\mathrm{Tur}} = 4/3$ \\
+$(1/2, 3/2)$ & $S_- = 5/2$ & $L_{1/2}^* = 3/7$ & $0.4381247263$ & $\overline{\Delta}_{\mathrm{step}} = 4/7$ & $0.5109970038$ & $\underline{\Delta}_{\mathrm{Tur}} = 2/21$ \\
+$(1/2, 7/4)$ & $S_+ = 9/4$ & $U_{1/2}^* = 7/13$ & $0.4908467471$ & $\underline{\Delta}_{\mathrm{step}} = 16/91$ & $0.4035918769$ & $\overline{\Delta}_{\mathrm{Tur}} = 36/91$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Unified Feynman--Hellmann Coupling Bounds for 2D Lattice Gauge Theories and 1D $O(N)$ Spin Chains}\label{sec:lgt}
+
+We now apply Theorem~\ref{thm:quant} along unit-spaced grids $\nu_0 + \N$ to three exactly soluble models of lattice statistical physics whose transfer operators are diagonal in a $\beta$-independent harmonic basis~\cite{Migdal1975,GrossWitten1980,DrouffeZuber1983,MontvayMunster1994,Stanley1969}.
+
+\subsection{Unified Gegenbauer--Haar Character Spectrum}\label{sec:haar}
+
+\begin{proposition}[Exact Bessel transfer spectra and Casimir identification]\label{prop:haar}
+Let $\beta > 0$ denote the bare coupling. The transfer-operator eigenvalues $\lambda_r(\beta) > 0$ in irreducible sector $r$, up to a sector-independent normalization constant, are given by:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=2pt]
+  \item \textbf{2D $U(1)$ Wilson LGT} ($S_p = \beta \operatorname{Re}\chi_1(U) = \beta\cos\theta$, sectors $n \in \Z_{\ge 0}$, Casimir $C_2(n) = n^2$):
+  \[
+    c_n(\beta) = \frac{1}{\pi}\int_0^\pi \cos(n\theta)\,e^{\beta\cos\theta}\,\dd\theta = I_n(\beta), \qquad \nu_n = n,\quad \kappa = 1.
+  \]
+  \item \textbf{2D $SU(2)$ Wilson LGT} ($S_p = \beta \chi_{1/2}(U) = 2\beta\cos\theta$, sectors $j \in \tfrac{1}{2}\Z_{\ge 0}$, dimension $d_j = 2j+1$, Casimir $C_2(j) = j(j+1)$):
+  \[
+    c_j(\beta) = \frac{1}{d_j}\cdot\frac{2}{\pi}\int_0^\pi \sin\theta\,\sin\bigl((2j+1)\theta\bigr)\,e^{2\beta\cos\theta}\,\dd\theta = \frac{I_{2j+1}(2\beta)}{\beta}, \qquad \nu_j = 2j+1,\quad \kappa = 2.
+  \]
+  \item \textbf{1D $O(N)$ classical spin chain} ($N \ge 2$, spins $s_t \in S^{N-1}$, bond weight $e^{\beta s_t \cdot s_{t+1}}$, spherical-harmonic degree $\ell \in \Z_{\ge 0}$, Laplace--Beltrami Casimir $C_2^{(N)}(\ell) = \ell(\ell + N - 2)$~\cite{Stanley1969}):
+  \[
+    \lambda_\ell(\beta) = \Gamma\!\left(\tfrac{N}{2}\right)\left(\frac{2}{\beta}\right)^{(N-2)/2} I_{\ell + (N-2)/2}(\beta), \qquad \nu_\ell = \ell + \frac{N-2}{2},\quad \kappa = 1.
+  \]
+\end{enumerate}
+In every case: (i) the Bessel orders lie on a unit-spaced grid $\nu_0 + \N$ ($\nu_0 = 0$ for $U(1)$, $\nu_0 = 1$ for $SU(2)$, $\nu_0 = (N-2)/2$ for $O(N)$, in particular $\nu_0 = \tfrac{1}{2}$ for $O(3)$ Heisenberg); (ii) every $\beta$-dependent prefactor cancels identically in sector eigenvalue ratios $\lambda_r(\beta)/\lambda_{r'}(\beta) = I_{\nu_r}(\kappa\beta)/I_{\nu_{r'}}(\kappa\beta)$; and (iii) the summed unit-step weights satisfy the exact universal Casimir identity
+\begin{equation}\label{eq:casimir-id}
+  \sum_{m=0}^{k-1} \bigl(2(\nu_r + m) + 1\bigr) = \nu_{r'}^2 - \nu_r^2 =
+  \begin{cases}
+    C_2(n') - C_2(n), & \text{2D } U(1)\;(k = n'-n),\\
+    4\bigl(C_2(j') - C_2(j)\bigr), & \text{2D } SU(2)\;(k = 2(j'-j)),\\
+    C_2^{(N)}(\ell') - C_2^{(N)}(\ell), & \text{1D } O(N)\;(k = \ell'-\ell).
+  \end{cases}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For (a), expanding $e^{\beta\cos\theta}$ in a Fourier cosine series directly yields $c_n(\beta) = I_n(\beta)$. For (b), using $2\sin\theta\sin((2j+1)\theta) = \cos(2j\theta) - \cos((2j+2)\theta)$ and~\eqref{eq:rec} at order $2j+1$ with argument $2\beta$ gives
+\[
+  d_j c_j(\beta) = I_{2j}(2\beta) - I_{2j+2}(2\beta) = \frac{2(2j+1)}{2\beta} I_{2j+1}(2\beta) = (2j+1)\frac{I_{2j+1}(2\beta)}{\beta},
+\]
+and dividing by $d_j = 2j+1$ gives $c_j(\beta) = I_{2j+1}(2\beta)/\beta$. For (c), Funk--Hecke diagonalization on $S^{N-1}$ reduces $\lambda_\ell(\beta)$ to the Gegenbauer integral $\int_{-1}^1 C_\ell^{((N-2)/2)}(u) e^{\beta u}(1-u^2)^{(N-3)/2}\,\dd u / C_\ell^{((N-2)/2)}(1) \propto \beta^{-(N-2)/2} I_{\ell+(N-2)/2}(\beta)$~\cite{Stanley1969} (reducing at $N=3$ to Legendre polynomials $P_\ell$ and $\sqrt{\pi/(2\beta)} I_{\ell+1/2}(\beta)$). The exact Taylor moments of all three Haar integrals are independently verified symbolically in Python Suite~6. Finally, telescoping $\sum_{m=0}^{k-1}(2(\nu_r+m)+1) = (\nu_r + k)^2 - \nu_r^2$ and expanding $(\ell + \frac{N-2}{2})^2$ yields~\eqref{eq:casimir-id}. (Lean~4: \leanid{casimir_sum_exact}, \leanid{oN_casimir_scaling_identity}.)
+\end{proof}
+
+\subsection{Two-Sided Quantitative Feynman--Hellmann Mass-Gap Bounds}\label{sec:fh-main}
+
+For any two sectors $r < r'$ separated by $k := \nu_{r'} - \nu_r \in \Z_{\ge 1}$ unit steps, the relative mass gap is
+\[
+  m_{r,r'}(\beta) := \log\frac{\lambda_r(\beta)}{\lambda_{r'}(\beta)} = \log\frac{I_{\nu_r}(\kappa\beta)}{I_{\nu_{r'}}(\kappa\beta)} > 0.
+\]
+Because the character / spherical-harmonic eigenbasis is independent of $\beta$, the exact diagonal Feynman--Hellmann identity applies without perturbation theory:
+\[
+  -\frac{\dd}{\dd\beta} m_{r,r'}(\beta) = \kappa\bigl(L_{\nu_{r'}}(\kappa\beta) - L_{\nu_r}(\kappa\beta)\bigr) = \kappa\sum_{m=0}^{k-1}\Delta_{\mathrm{step}}(\nu_r + m, \kappa\beta).
+\]
+
+\begin{theorem}[Two-sided quantitative Feynman--Hellmann bounds and universal Casimir scaling]\label{thm:lgt}
+For 2D $U(1)$ Wilson LGT ($\kappa=1, \nu_n = n$), 2D $SU(2)$ Wilson LGT ($\kappa=2, \nu_j = 2j+1$), and 1D $O(N)$ classical spin chains ($\kappa=1, \nu_\ell = \ell + \frac{N-2}{2}$, $N \ge 2$), let $r < r'$ be any two sectors with $k = \nu_{r'} - \nu_r \in \Z_{\ge 1}$ and set $x := \kappa\beta$, $\nu_m := \nu_r + m$. Then for every bare coupling $\beta > 0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
+  \item \textbf{Two-sided coupling-decay envelope:}
+  \begin{equation}\label{eq:lgt-deriv-bound}
+    0 \;<\; \kappa\sum_{m=0}^{k-1}\frac{\nu_m + \tfrac{1}{2}}{x\bigl(\nu_m + \tfrac{1}{2} + S_{\nu_m}^+(x)\bigr)}
+    \;<\; -\frac{\dd}{\dd\beta} m_{r,r'}(\beta)
+    \;<\; \kappa\sum_{m=0}^{k-1}\frac{2(\nu_m + 1)}{x\bigl(\nu_m + \tfrac{1}{2} + S_{\nu_m}^-(x)\bigr)}
+    \;<\; \frac{k}{\beta}.
+  \end{equation}
+  In particular, every character-sector mass gap $m_{r,r'}(\beta)$ is strictly decreasing in $\beta$, with decay rate strictly bounded above by $k/\beta$.
+  \item \textbf{Two-sided closed-form mass-gap envelope:}
+  \begin{equation}\label{eq:lgt-gap-bound}
+    \sum_{m=0}^{k-1}\log\frac{1}{U_{\nu_m}^*(\kappa\beta)} \;<\; m_{r,r'}(\beta) \;<\; \sum_{m=0}^{k-1}\log\frac{1}{L_{\nu_m}^*(\kappa\beta)}.
+  \end{equation}
+  \item \textbf{Universal weak-coupling Casimir scaling:} as $\beta \to \infty$, the lower bound in~\eqref{eq:lgt-deriv-bound} is asymptotically exact and yields
+  \begin{equation}\label{eq:casimir-limit}
+    \lim_{\beta\to\infty} \beta^2\left(-\frac{\dd}{\dd\beta} m_{r,r'}(\beta)\right) = \frac{\nu_{r'}^2 - \nu_r^2}{2\kappa} =
+    \begin{cases}
+      \tfrac{1}{2}\bigl(C_2(n') - C_2(n)\bigr), & \text{2D } U(1),\\
+      C_2(j') - C_2(j), & \text{2D } SU(2),\\
+      \tfrac{1}{2}\bigl(C_2^{(N)}(\ell') - C_2^{(N)}(\ell)\bigr), & \text{1D } O(N).
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Summing Theorem~\ref{thm:quant}(i) over $m = 0,\dots,k-1$ at argument $x = \kappa\beta$ and multiplying by $\kappa$ yields~\eqref{eq:lgt-deriv-bound}, with the outer right-hand side $\kappa \cdot k/(\kappa\beta) = k/\beta$. Writing $m_{r,r'}(\beta) = \sum_{m=0}^{k-1} (-\log\rho_{\nu_m}(\kappa\beta))$ and applying Theorem~\ref{thm:init}(iii) yields~\eqref{eq:lgt-gap-bound}. For~\eqref{eq:casimir-limit}, as $x = \kappa\beta \to \infty$, $\Delta_{\mathrm{step}}(\nu_m, x) = \frac{2\nu_m+1}{2x^2}(1 + O(x^{-1}))$ (from~\eqref{eq:step-fac} and $\rho_\nu(x) = 1 - \frac{2\nu+1}{2x} + \frac{4\nu^2-1}{8x^2} + O(x^{-3})$, matching our lower bound's leading term $\frac{\nu_m+1/2}{x^2}$ exactly); multiplying by $\kappa\beta^2 = x^2/\kappa$ and summing via~\eqref{eq:casimir-id} gives~\eqref{eq:casimir-limit}. (Lean~4: \leanid{grid_telescoping_step_bounds}, \leanid{fh_u1_quantitative_gap_deriv}, \leanid{fh_su2_quantitative_gap_deriv}, \leanid{fh_oN_spin_chain_quantitative}, \leanid{langevin_o3_half_integer_lock}.)
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_lgt_feynman_hellmann_casimir.pdf}
+  \caption{(a) Exact Feynman--Hellmann coupling-decay rates $-m'_{r,r'}(\beta)$ and Theorem~\ref{thm:lgt}(i) two-sided envelopes for 2D $U(1)$ fundamental string tension $m_{0,1}$, 2D $SU(2)$ fundamental gap $m_{0,1/2}$, and 1D $O(3)$ Heisenberg gap $m_{0,1}$ ($\nu = \tfrac{1}{2}$), all lying strictly below the universal $1/\beta$ ceiling. (b) Weak-coupling convergence of $\beta^2(-m'_{r,r'}(\beta))/c_{\mathrm{Cas}}$ to $1$ across all three models ($c_{\mathrm{Cas}} = \tfrac{1}{2}, \tfrac{3}{4}, 1$ respectively).}
+  \label{fig:lgt}
+\end{figure}
+
+\section{Formalization Architecture, Boundary, and Zero-Float Verification}\label{sec:verify}
+
+\subsection{Standalone Zero-Mathlib Lean~4.36.0 Formalization and Honest Boundary}\label{sec:lean}
+
+Every algebraic, ordered-field, Riccati-defect, finite-partial-sum, quantitative-bound, telescoping, Feynman--Hellmann, and exact rational Pythagorean-witness theorem in Sections~\ref{sec:calib}--\ref{sec:lgt} is formalized in \texttt{lean/RecurrenceAmosFH.lean} (32 audited theorems, compiled with \texttt{lean -DwarningAsError=true} under Lean~4.36.0 using \texttt{Init.Grind.Ring} and \texttt{Init.Grind.Ordered} alone—zero Mathlib dependencies, zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}). Running \texttt{lean/AuditAxioms.lean} confirms that all 32 theorems depend strictly on Lean's three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+Table~\ref{tab:boundary} records the exact boundary between what is checked inside the Lean~4.36.0 kernel and what is proved in classical real-analytic prose (and corroborated by exact rational-interval / symbolic computation).
+
+\begin{table}[t]
+\centering
+\caption{Formalization boundary between standalone zero-Mathlib Lean~4.36.0 (32 audited theorems), classical real-analytic prose proofs, and AST zero-float Python/SymPy verification (6 suites, 8/8 \texttt{pytest}).}
+\label{tab:boundary}
+\footnotesize
+\begin{tabular}{@{}p{3.9cm}p{4.8cm}p{5.5cm}@{}}
+\toprule
+Mathematical Component & Lean~4.36.0 Kernel (Ordered Field $\F$) & Prose Proof \& Exact Python/SymPy Audit \\
+\midrule
+Calibration, $\Phi$-factorization, equivalence (Thm.~\ref{thm:calib}) & Complete (Theorems 1--6); exact iff equivalence with $V_\nu < \rho_\nu < U_\nu$. & Symbolic identity check (Suite~1); 90-point rational interval audit (Suite~3). \\
+Riccati defect trichotomy \& five-term chain (Thm.~\ref{thm:trichotomy}) & Complete (Theorems 7--13); $S$ enters via $S^2 = \beta^2 + x^2$, $S > 0$. & Real existence of $\sqrt{\cdot}$ and compactness infimum $c = \inf E_\pm$ proved in Sec.~\ref{sec:riccati}; sign-change witness in \texttt{pytest}. \\
+Zero-tail real-order initialization (Thm.~\ref{thm:init}) & Complete for all finite partial sums $N \ge 1$ and uniform zones (Theorems 14--18). & Limit passage $N \to \infty$ of positive convergent Gamma power series proved in Sec.~\ref{sec:riccati}; 30-digit series enclosures in Suite~3. \\
+Quantitative unit-step, Tur\'an, $\rho'_\nu$, $H'_{a,\beta}$ (Thm.~\ref{thm:quant}) & Complete algebraic/ordered-field core (Theorems 19--23). & FTC integration over $[x_1, x_2]$ and $x_2 \to \infty$ limit proved in Sec.~\ref{sec:quant}; checked on 90 grid points (Suite~3). \\
+2D $U(1)$/$SU(2)$ \& 1D $O(N)$ FH bounds, Langevin lock (Thm.~\ref{thm:lgt}) & Complete telescoping, prefactor cancellation, Casimir identity, $\nu=\tfrac{1}{2}$ lock, Pythagorean witnesses (Theorems 24--32). & Exact Haar/Gegenbauer integrals proved in Prop.~\ref{prop:haar}; 36 exact symbolic Taylor moments (Suite~6); 6 Langevin points (Suite~4); 5-coupling model audit (Suite~5). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{AST-Audited Zero-Float Symbolic and Rational-Interval Verification}\label{sec:python}
+
+To eliminate floating-point rounding artifacts present in Version~1's \texttt{mpmath} check, the companion script \texttt{src/exact\_verify.py} and test suite \texttt{tests/test\_recurrence\_amos\_fh.py} are audited by \texttt{src/ast\_zero\_float\_audit.py}, which inspects the Python AST and forbids all \texttt{float}/\texttt{complex} literals, \texttt{float()}/\texttt{evalf()} calls, and \texttt{math}/\texttt{numpy}/\texttt{scipy}/\texttt{mpmath} imports. Modified Bessel ratios $\rho_\nu(x)$ and square roots $\sqrt{q}$ are enclosed by pure-integer Newton \texttt{isqrt} and exact geometric-tail \texttt{fractions.Fraction} intervals of width $< 10^{-30}$.
+
+Six suites execute under \texttt{pytest -W error} (8/8 passing):
+(1) 9 exact SymPy symbolic identities;
+(2) all 4 Pythagorean witnesses of Table~\ref{tab:pythag};
+(3) a 90-point rational-interval grid across $\nu \in \{0, \tfrac{1}{4}, \tfrac{1}{2}, 1, \tfrac{3}{2}, 2, \tfrac{5}{2}, 3, 5\}$ and $x \in \{\tfrac{1}{10}, \tfrac{1}{4}, \tfrac{1}{2}, 1, \tfrac{3}{2}, 2, 4, 8, 16, 32\}$ verifying the 5-term chain~\eqref{eq:five-chain}, global rational sandwich~\eqref{eq:rat-sandwich}, and two-sided envelopes~\eqref{eq:quant-step}--\eqref{eq:quant-turan} at every point (representative rows in Table~\ref{tab:grid});
+(4) exact rational Taylor-enclosure verification of $\rho_{1/2}(x) = \coth x - 1/x$ at 6 points;
+(5) quantitative Feynman--Hellmann decay bounds and Casimir ratios across 2D $U(1)$, 2D $SU(2)$, and 1D $O(3)$ Heisenberg (Table~\ref{tab:lgt});
+(6) exact symbolic verification of 36 Haar/Gegenbauer Taylor moments across $U(1)$, $SU(2)$, and $O(3)$.
+
+\begin{table}[t]
+\centering
+\caption{Representative rows of the 90-point zero-float rational-interval audit (Suite~3) for Theorem~\ref{thm:quant}: two-sided bounds on $\Delta_{\mathrm{step}}(\nu,x) = L_{\nu+1}(x) - L_\nu(x)$ and $\Delta_{\mathrm{Tur}}(\nu,x) = \rho_\nu(x) - \rho_{\nu+1}(x)$ (rounded to 8 decimals from exact 30-digit \texttt{Fraction} intervals).}
+\label{tab:grid}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$(\nu, x)$ & $\underline{\Delta}_{\mathrm{step}}$ & $\Delta_{\mathrm{step}}$ (exact) & $\overline{\Delta}_{\mathrm{step}}$ & $\underline{\Delta}_{\mathrm{Tur}}$ & $\Delta_{\mathrm{Tur}}$ (exact) & $\overline{\Delta}_{\mathrm{Tur}}$ & $1/x$ \\
+\midrule
+$(0, 1/2)$ & $0.66666667$ & $1.88121832$ & $1.92202459$ & $0.07797541$ & $0.11878168$ & $1.33333333$ & $2.00000000$ \\
+$(0, 2)$ & $0.09330275$ & $0.23535277$ & $0.33333333$ & $0.16666667$ & $0.26464723$ & $0.40669725$ & $0.50000000$ \\
+$(0, 16)$ & $0.00189125$ & $0.00208709$ & $0.00754368$ & $0.05495632$ & $0.06041291$ & $0.06060875$ & $0.06250000$ \\
+$(1/2, 3/2)$ & $0.21775442$ & $0.51099700$ & $0.57142857$ & $0.09523810$ & $0.15566966$ & $0.44891224$ & $0.66666667$ \\
+$(1/2, 16)$ & $0.00366303$ & $0.00416667$ & $0.01094921$ & $0.05155079$ & $0.05833333$ & $0.05883697$ & $0.06250000$ \\
+$(1, 2)$ & $0.17507484$ & $0.37566195$ & $0.42539053$ & $0.07460947$ & $0.12433805$ & $0.32492516$ & $0.50000000$ \\
+$(1, 16)$ & $0.00532164$ & $0.00623136$ & $0.01412898$ & $0.04837102$ & $0.05626864$ & $0.05717836$ & $0.06250000$ \\
+$(2, 4)$ & $0.08361274$ & $0.15473311$ & $0.19193679$ & $0.05806321$ & $0.09526689$ & $0.16638726$ & $0.25000000$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Zero-float exact verification of Theorem~\ref{thm:lgt} across bare couplings $\beta \in \{1/2, 1, 2, 4, 16\}$ (Suite~5): fundamental mass-gap decay rates $-m'(\beta)$ enclosed by exact bounds $[\mathrm{lo}, \mathrm{hi}]$ and normalized Casimir ratios $R_{\mathrm{Cas}} := \beta^2(-m'(\beta))/c_{\mathrm{Cas}} \to 1$.}
+\label{tab:lgt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+$\beta$ & \multicolumn{3}{c}{2D $U(1)$ ($m_{0,1}$, $c_{\mathrm{Cas}}=\tfrac{1}{2}$)} & \multicolumn{3}{c}{2D $SU(2)$ ($m_{0,1/2}$, $c_{\mathrm{Cas}}=\tfrac{3}{4}$)} & \multicolumn{3}{c}{1D $O(3)$ ($m_{0,1}$, $c_{\mathrm{Cas}}=1$)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+ & lo & exact & hi ($R_{\mathrm{Cas}}$) & lo & exact & hi ($R_{\mathrm{Cas}}$) & lo & exact & hi ($R_{\mathrm{Cas}}$) \\
+\midrule
+$1/2$ & $0.66667$ & $1.88122$ & $1.92202$ ($0.941$) & $0.81534$ & $1.84622$ & $1.90813$ ($0.615$) & $0.80000$ & $1.93534$ & $1.95979$ ($0.484$) \\
+$1$ & $0.27429$ & $0.79380$ & $0.86852$ ($1.588$) & $0.35015$ & $0.75132$ & $0.85078$ ($1.002$) & $0.36603$ & $0.88149$ & $0.92705$ ($0.881$) \\
+$2$ & $0.09330$ & $0.23535$ & $0.33333$ ($1.883$) & $0.12618$ & $0.22320$ & $0.32170$ ($1.190$) & $0.14495$ & $0.32379$ & $0.39181$ ($1.295$) \\
+$4$ & $0.02722$ & $0.04452$ & $0.10478$ ($1.425$) & $0.03854$ & $0.05276$ & $0.10120$ ($1.126$) & $0.04769$ & $0.08147$ & $0.13706$ ($1.304$) \\
+$16$ & $0.00189$ & $0.00209$ & $0.00754$ ($1.069$) & $0.00279$ & $0.00302$ & $0.00744$ ($1.032$) & $0.00366$ & $0.00417$ & $0.01095$ ($1.067$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Conclusion and Reproducibility}\label{sec:conclusion}
+
+We have shown that the algebraic calibration behind Version~1's elementary recurrence--Amos argument embeds naturally into a complete two-parameter theory: the exact Riccati defect classification of $B_{a,\beta}(x) = x/(a + \sqrt{\beta^2 + x^2})$ isolates $U_\nu^*$ and $L_\nu^*$ as the unique optimal global barriers, a zero-tail-estimate $k$-cancellation power-series argument initializes both barriers uniformly for all real $\nu \ge 0$, and generalized calibration immediately delivers asymptotically exact two-sided envelopes for both unit-step logarithmic-derivative increments and Tur\'an differences, together with unified Feynman--Hellmann decay bounds and universal Casimir scaling for 2D $U(1)$, 2D $SU(2)$, and 1D $O(N)$ lattice models.
+
+All Lean~4.36.0 proofs, exact zero-float Python/SymPy verification scripts, test suites, certificate data, and figure generators are archived under the MIT license at \url{https://github.com/lluiseriksson/recurrence-amos-fh-2d-lgt-v2} (release tag \texttt{v1.0.0}) and mirrored with the canonical AIRR.SCIENCE record \url{https://airr.science/papers/ARR-2026-5PXDYNR2ER89HTQG/}.
+
+\appendix
+\section{Audited Standalone Zero-Mathlib Lean~4.36.0 Theorem Index}\label{app:lean}
+
+All 32 audited theorems in \texttt{lean/RecurrenceAmosFH.lean} compile under Lean~4.36.0 with \texttt{-DwarningAsError=true} and zero Mathlib imports, and \texttt{lean/AuditAxioms.lean} certifies that every theorem uses strictly \texttt{[propext, Classical.choice, Quot.sound]}:
+
+\begin{lstlisting}
+-- Section 1: Exact Calibration & Quantitative Bidirectional Equivalence (Theorems 1-6)
+RecurrenceAmosFH.amos_calibration_exact           -- Phi(x/(a+s)) = 2a/x
+RecurrenceAmosFH.phi_difference_factorization     -- Phi(t)-Phi(u) = (u-t)*(1+1/(t*u))
+RecurrenceAmosFH.phi_strict_antitone_iff          -- Phi(u) < Phi(t) <-> t < u
+RecurrenceAmosFH.generalized_calibration_exact    -- Phi(x/(a+S)) = 2a/x + (beta^2-a^2)/(x*(a+S))
+RecurrenceAmosFH.logderiv_and_step_factorization  -- L0, L1, partition, dual factorizations
+RecurrenceAmosFH.unit_step_and_turan_iff_sandwich -- 0 < rho0-rho1 < 1/x <-> V < rho0 < U
+
+-- Section 2: Complete Riccati Barrier Trichotomy & Five-Term Chain (Theorems 7-13)
+RecurrenceAmosFH.riccati_defect_exact             -- D = (beta^2 - S*(beta^2-a^2-a))/(S*(a+S)^2)
+RecurrenceAmosFH.riccati_defect_pos_optimal       -- beta^2 <= a*(a+1) -> D > 0; boundary exact
+RecurrenceAmosFH.riccati_defect_neg_optimal       -- a+1 <= beta -> D < 0; boundary exact
+RecurrenceAmosFH.riccati_defect_sign_change_window-- sign change in a*(a+1) < beta^2 < (a+1)^2
+RecurrenceAmosFH.phi_gap_V_to_Lstar               -- Phi(V)-Phi(L*) = x/((a+Sm)*(a+1+Sm)) > 0
+RecurrenceAmosFH.five_term_chain_strict           -- V < L* < rho < U* < U
+RecurrenceAmosFH.riccati_crossing_contradiction   -- upper & lower first-crossing contradiction
+
+-- Section 3: Real-Order Series Termwise Initialization (Theorems 14-18)
+RecurrenceAmosFH.pochhammer_pos                   -- (nu+1)_k > 0 for real nu >= 0
+RecurrenceAmosFH.series_ratio_termwise_upper      -- B_{N+1} < A_{N+1} for all N >= 0
+RecurrenceAmosFH.zone_upper_init_uniform          -- x^2 <= nu+3/2 -> x/(2(nu+1)) <= U*_nu
+RecurrenceAmosFH.series_k_cancellation_and_lower_bound -- A_{N+1}-B_{N+1} < x^2/(4(nu+1)(nu+2))*B_{N+1}
+RecurrenceAmosFH.zone_lower_init_uniform          -- x^2 <= 2nu+4 -> L*_nu <= x/(2(nu+1)+x^2/(2(nu+2)))
+
+-- Section 4: Quantitative Two-Sided Unit-Step, Turan & Riccati-Derivative Bounds (Theorems 19-23)
+RecurrenceAmosFH.quantitative_unit_step_bounds    -- a/(x(a+Sp)) < step < 2(nu+1)/(x(a+Sm)) < 1/x
+RecurrenceAmosFH.quantitative_turan_bounds        -- x/((a+Sm)(a+1+Sm)) < rho0-rho1 < Sp/(x(a+Sp)) < 1/x
+RecurrenceAmosFH.turan_quadratic_consequence      -- I0*I2 < I1^2
+RecurrenceAmosFH.rho_deriv_eq_rho_mul_step        -- rho' = rho * step and two-sided bounds
+RecurrenceAmosFH.antiderivative_exact_deriv       -- -H'_{a,beta}(x) = (beta^2-a^2)/(x(a+S))
+
+-- Section 5: Grid Telescoping, O(N) Casimir & 2D LGT Feynman-Hellmann Bounds (Theorems 24-30)
+RecurrenceAmosFH.grid_telescoping_step_bounds     -- k-step telescoping bounds < k/x
+RecurrenceAmosFH.casimir_sum_exact                -- sum_{m<k} (2(nu0+m)+1) = (nu0+k)^2 - nu0^2
+RecurrenceAmosFH.oN_casimir_scaling_identity      -- nu_{lp}^2 - nu_l^2 = lp(lp+N-2) - l(l+N-2)
+RecurrenceAmosFH.fh_u1_quantitative_gap_deriv     -- 2D U(1) Wilson LGT two-sided decay bounds
+RecurrenceAmosFH.fh_su2_quantitative_gap_deriv    -- 2D SU(2) prefactor cancel + 4*Delta C2 + bounds
+RecurrenceAmosFH.fh_oN_spin_chain_quantitative    -- 1D O(N) prefactor cancel + two-sided bounds
+RecurrenceAmosFH.langevin_o3_half_integer_lock    -- nu=1/2 bounds + Phi(1-1/x)-2/x = 1/(x(x-1))
+
+-- Section 6: Exact Pythagorean Rational Witnesses in Q (Theorems 31-32)
+RecurrenceAmosFH.pythagorean_witness_nu0          -- (nu,x) = (0,2) and (0,1/2)
+RecurrenceAmosFH.pythagorean_witness_nu_half      -- (nu,x) = (1/2,3/2) and (1/2,7/4)
+\end{lstlisting}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
